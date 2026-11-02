@@ -46,7 +46,8 @@ def table_cv_test():
     pd.concat([g.mean().round(4).add_suffix("_mean"), g.std().round(4).add_suffix("_std")], axis=1) \
         .to_csv(TAB / "tab2_cv.csv")
     te = pd.concat(pd.read_csv(OUT / a / "test" / "test_metrics.csv") for a in ARCHS)
-    te[["arch", "config", "n_features", "accuracy", "precision", "recall", "f1"] + MAIN + ["fit_time_s"]] \
+    te[["arch", "config", "n_features", "accuracy", "precision", "recall", "f1"] + MAIN
+       + ["fit_time_s", "infer_ms_per_1000_rows", "model_file_mb"]] \
         .round(4).to_csv(TAB / "tab3_test.csv", index=False)
     th = pd.concat(pd.read_csv(OUT / a / "test" / "test_metrics_per_hash.csv") for a in ARCHS)
     th[["arch", "config"] + MAIN].round(4).to_csv(TAB / "tab5_test_per_hash.csv", index=False)

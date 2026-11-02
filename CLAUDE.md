@@ -1,6 +1,6 @@
 # CLAUDE.md (V3): RF vs XGBoost, Benign vs Mirai, CIC-YNU-IoTMal 2026
 
-Versi sederhana dari V2 untuk skripsi dan artikel SINTA 3. Penulis harus bisa menjelaskan setiap baris di sidang,
+Pipeline eksperimen skripsi dan artikel SINTA 3. Penulis harus bisa menjelaskan setiap baris di sidang,
 jadi jaga kode tetap pendek. Evaluasi di dalam arsitektur (ARM, MIPS, MIPSEL, x86); jangan pernah menyebutnya
 generalisasi lintas arsitektur.
 
@@ -13,8 +13,9 @@ generalisasi lintas arsitektur.
 5. Test dievaluasi sekali per arsitektur. Jangan menghapus `test_metrics.csv` untuk menjalankan ulang.
 6. Desain dikunci (tag git `design-locked`) sebelum data asli dijalankan. Jangan mengubah `config.py` karena hasil
    mengecewakan. Deviasi yang terpaksa dicatat di `docs/04_cara_menjalankan.md`.
-7. Pakai interpreter `D:\KULIAH\SINTA\V2\.venv\Scripts\python.exe`. Jangan install atau upgrade library.
-8. Jangan menghapus atau menimpa file di `../V2` (V2 sudah dibekukan dengan tag `v1`).
+7. Pakai interpreter `.venv\Scripts\python.exe` di folder ini. Jangan install atau upgrade library.
+8. Penulis menetapkan V3 sebagai eksperimen pertama dan satu-satunya untuk skripsi; dokumen V3 tidak merujuk
+   ke folder lain. Jangan menghapus atau mengubah folder lain di `D:\KULIAH\SINTA`.
 
 ## Aturan klaim
 - Jangan klaim SMOTE-ENN meningkatkan performa secara umum; laporkan efeknya per metrik (FN, FP, F1 Macro).

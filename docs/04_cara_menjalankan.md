@@ -3,9 +3,9 @@
 ## Sebelum mulai
 
 1. Buka PowerShell di `D:\KULIAH\SINTA\V3`.
-2. Pakai interpreter `.venv` milik V2 (versi library sudah sama dengan `requirements.txt`):
+2. Pakai interpreter `.venv` di folder ini (versi library sudah sama dengan `requirements.txt`):
    ```powershell
-   $PY = "D:\KULIAH\SINTA\V2\.venv\Scripts\python.exe"
+   $PY = ".\.venv\Scripts\python.exe"
    ```
    Jangan memakai `python` biasa. Python global di laptop ini memakai scikit-learn 1.7.2, pandas 2.3.3, dan versi lain yang berbeda. Setiap script memanggil `check_env()` dan langsung berhenti jika versinya tidak cocok. Ini disengaja, karena hasil split bisa berbeda antar versi scikit-learn walaupun seed-nya sama.
 3. Jangan menjalankan `pip install` atau upgrade apa pun.
@@ -23,7 +23,7 @@ Jalankan `& $PY audit/check_leakage.py` sebelum setiap langkah. Jika keluar deng
 | 4 | `& $PY script/04_final_test.py --arch ARM` (lalu lainnya) | `output/<ARCH>/test/` | sekitar 1 jam per arsitektur |
 | 5 | `& $PY script/05_report.py` | `output/tables/`, `output/figures/` | 1 menit |
 
-Perkiraan waktu diambil dari V2 (SMOTE-ENN sekitar 6 sampai 7 menit per fit di ARM, SHAP RF sekitar 0,45 detik per baris). MIPS dan MIPSEL lebih besar dari ARM, x86 lebih kecil. Total untuk empat arsitektur kira-kira 8 sampai 12 jam, dan boleh dicicil.
+Perkiraan waktu dihitung kasar dari ukuran data (SMOTE-ENN dengan KNN pada sekitar 800 ribu baris butuh beberapa menit per fit; SHAP RF sekitar setengah detik per baris). Angka ini hanya perkiraan dan akan tercatat di kolom `fit_time_s`. MIPS dan MIPSEL lebih besar dari ARM, x86 lebih kecil. Total untuk empat arsitektur kira-kira 8 sampai 12 jam, dan boleh dicicil.
 
 ## Melanjutkan proses yang terhenti
 

@@ -48,7 +48,7 @@ FN adalah trafik Mirai yang lolos sebagai Benign. Dalam IDS, serangan yang lolos
 Jawab per arsitektur dan per metrik dari `tab4b_ringkasan_efek.csv` (efek RQ1). Contoh bentuk kalimat: "F1 Macro XGB lebih tinggi daripada RF secara jelas di [n] dari 4 arsitektur, dengan selisih rata-rata [angka]." Jika tidak ada efek jelas, katakan begitu. Ini konsisten dengan Zhang dkk. (2026), yang menemukan pilihan model hampir tidak berpengaruh di dataset ini.
 
 **14. Apakah SMOTE-ENN meningkatkan performa?**
-Jangan menjawab "ya" secara umum. Jawab per metrik. Contoh dari V2 (bukan hasil V3): SMOTE-ENN menurunkan FP tetapi menaikkan FN. Jelaskan trade-off-nya: model menjadi lebih "hati-hati" menyebut Mirai.
+Jangan menjawab "ya" secara umum. Jawab per metrik dari `tab4b_ringkasan_efek.csv`. Pola yang perlu diwaspadai: SMOTE menambah sampel Benign sintetis, sehingga model bisa lebih jarang menyebut Mirai. Akibatnya FP turun tetapi FN naik. Kalau pola itu muncul, jelaskan sebagai trade-off, bukan peningkatan.
 
 **15. Apa manfaat seleksi SHAP?**
 Jumlah fitur turun dari [36/37] menjadi [angka], dengan perubahan F1 Macro [angka]. Jangan klaim SHAP lebih baik dari metode seleksi lain, karena V3 tidak membandingkannya. Jangan klaim inferensi lebih cepat, karena tidak diukur secara khusus.
@@ -67,8 +67,8 @@ Ya. Ada satu seed (42) untuk semua langkah, versi library dipin di `requirements
 **19. Bagaimana Anda memastikan test tidak dipakai lebih dari sekali?**
 Script 04 berhenti jika hasil test sudah ada. `audit/check_leakage.py` memeriksa bahwa tidak ada script lain yang menyentuh file test. Tag git `design-locked` membuktikan desain ditetapkan sebelum eksperimen.
 
-**20. Anda sudah pernah menjalankan versi lain (V2). Apakah V3 dipilih karena hasilnya lebih bagus?**
-Tidak. V3 dibuat untuk menyederhanakan pipeline agar setiap langkah bisa dijelaskan. Desain V3 dikunci sebelum V3 dijalankan, dan hasil V3 dilaporkan apa adanya. Hal ini ditulis terbuka di bagian ancaman validitas.
+**20. Bagaimana membuktikan pengaturan tidak diubah setelah melihat hasil?**
+Semua pengaturan ada di satu file (`config.py`) dan dikunci dengan tag git `design-locked` sebelum data asli dijalankan. Riwayat git memperlihatkan bahwa file itu tidak berubah setelah tag. Jika ada perubahan, perubahan itu tercatat di tabel deviasi beserta alasannya.
 
 **21. Apa keterbatasan utama?**
 Hanya fitur jaringan; tanpa tuning; 3 fold sehingga tanpa uji signifikansi; evaluasi di dalam arsitektur, jadi tidak ada klaim lintas arsitektur; famili selain Mirai dan "Unknown" tidak diuji; tidak ada pembanding metode seleksi fitur lain.

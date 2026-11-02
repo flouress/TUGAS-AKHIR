@@ -102,7 +102,7 @@ Nilai di atas sama dengan default library dan ditulis eksplisit agar mudah dilap
 
 SHAP (Lundberg & Lee, 2017) memberi setiap fitur nilai kontribusi terhadap satu prediksi, berdasarkan nilai Shapley dari teori permainan. Untuk model pohon, `TreeExplainer` (Lundberg dkk., 2020) menghitungnya secara eksak dan cepat. Rata-rata nilai mutlak SHAP pada banyak baris menjadi ukuran pentingnya fitur secara global. Untuk RF dipakai nilai SHAP kelas Mirai.
 
-Kenapa 500 baris per kelas? Di V2, menghitung SHAP RF memakan sekitar 0,45 detik per baris. Dengan 500 per kelas (1.000 baris), satu seleksi butuh sekitar 7 sampai 8 menit, dan ada 16 seleksi RF (4 arsitektur x (3 fold + 1 final)). Stabilitas pilihan fitur dari sampel ini diperiksa lewat Jaccard antar fold (`tab7`).
+Kenapa 500 baris per kelas? TreeSHAP pada Random Forest dengan pohon tanpa batas kedalaman mahal, kira-kira setengah detik per baris pada perangkat penelitian. Dengan 500 per kelas (1.000 baris), satu seleksi butuh sekitar 7 sampai 8 menit, dan ada 16 seleksi RF (4 arsitektur x (3 fold + 1 final)). Stabilitas pilihan fitur dari sampel ini diperiksa lewat Jaccard antar fold (`tab7`).
 
 ## Metrik
 
@@ -119,3 +119,7 @@ TP = Mirai terdeteksi, TN = Benign benar, FP = Benign dianggap Mirai (alarm pals
 | PR-AUC | Luas di bawah kurva precision vs recall | Average precision |
 | FN, FP, Total Error | Jumlah absolut | FN paling penting untuk keamanan |
 | Waktu latih | Detik, termasuk SMOTE-ENN | Hanya deskriptif |
+| Waktu inferensi | Milidetik per 1.000 baris test (RF dengan 1 thread) | Hanya deskriptif; tidak dipakai untuk klaim percepatan |
+| Ukuran model | MB file joblib (imputer + model, terkompresi) | Hanya deskriptif |
+
+Saat prediksi, Random Forest dijalankan dengan satu thread (`n_jobs=1`). Dengan banyak thread, urutan penjumlahan probabilitas antar pohon tidak tetap, sehingga probabilitas bisa berbeda sangat sedikit antar run (pada orde 1e-16). Dengan satu thread, prediksi tersimpan bisa direproduksi persis.

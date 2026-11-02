@@ -53,6 +53,10 @@ def fit_config(model_name, X, y, feats, smoteenn):
 
 
 def predict_proba(imp, model, X, feats):
+    """RF diprediksi dengan n_jobs=1: dengan banyak thread, urutan penjumlahan probabilitas pohon tidak tetap
+    sehingga probabilitas bisa berbeda sangat sedikit antar run."""
+    if isinstance(model, RandomForestClassifier):
+        model.set_params(n_jobs=1)
     return model.predict_proba(imp.transform(X[feats]))[:, 1]
 
 

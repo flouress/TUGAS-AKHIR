@@ -71,8 +71,8 @@ Tabel ini penting untuk sidang karena penguji akan membandingkan skripsi dengan 
 - Hanya fitur jaringan (PCAP, 39 kolom fitur). Modalitas SAR dan STRACE tidak dipakai.
 - Evaluasi di dalam arsitektur. Model ARM hanya diuji pada data ARM.
 - Offline, memakai data historis. Tidak ada deployment real-time.
-- Tidak ada tuning hyperparameter dan tidak ada pembanding metode seleksi fitur lain (MDI, permutation). Pembanding itu ada di V2, tetapi sengaja dikeluarkan dari V3 agar skripsi tetap fokus.
+- Tidak ada tuning hyperparameter dan tidak ada pembanding metode seleksi fitur lain (MDI, permutation importance). Keduanya disebut sebagai saran penelitian lanjutan.
 
-## Hubungan V3 dengan V2
+## Penguncian desain
 
-V2 (`../V2`, tag `v1`) adalah versi sebelumnya yang jauh lebih lengkap. V3 dibuat ulang dengan pipeline yang lebih ringkas agar setiap langkah bisa dijelaskan di sidang. V3 adalah hasil utama skripsi. Desainnya dikunci (tag `design-locked`) sebelum dijalankan, dan hasilnya dilaporkan apa adanya, termasuk jika berbeda dari V2. Penulis sudah melihat hasil V2, dan hal itu ditulis jujur sebagai ancaman validitas. Mitigasinya adalah desain V3 ditetapkan sebelum V3 dijalankan dan tidak diubah berdasarkan hasil.
+Seluruh pengaturan di `script/config.py` dan dokumen ini dikunci dengan tag git `design-locked` sebelum data asli dijalankan. Hasil dilaporkan apa adanya, termasuk hasil netral atau negatif. Perubahan setelah tag hanya boleh dilakukan jika dicatat di tabel deviasi pada `docs/04_cara_menjalankan.md`, lengkap dengan tanggal, alasan, dan keterangan apakah perubahan itu dibuat sebelum atau sesudah melihat hasil.

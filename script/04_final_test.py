@@ -10,6 +10,7 @@ Pemakaian: python script/04_final_test.py --arch ARM   (atau --arch all)
 """
 import argparse
 import json
+import time
 
 import joblib
 import pandas as pd
@@ -54,10 +55,14 @@ def evaluate(arch):
     for m in MODELS:
         for fs, rs in SETTINGS:
             cfg = f"{fs}_{rs}_{m}"
-            imp, model, use, _ = joblib.load(out / "models" / f"{cfg}.joblib")
+            path = out / "models" / f"{cfg}.joblib"
+            imp, model, use, _ = joblib.load(path)
+            t0 = time.perf_counter()
             p = predict_proba(imp, model, te, use)
+            cost = {"infer_ms_per_1000_rows": round(1000 * 1000 * (time.perf_counter() - t0) / len(te), 2),
+                    "model_file_mb": round(path.stat().st_size / 1e6, 2)}   # deskriptif saja
             row = {"arch": arch, "config": cfg, "model": m, "features": fs, "resampling": rs, "n_features": len(use)}
-            met.append({**row, **infos[cfg], **metrics(te.label, p)})
+            met.append({**row, **infos[cfg], **cost, **metrics(te.label, p)})
             pr = pd.DataFrame({"arch": arch, "config": cfg, "hash": te[HASH_COL].values, "group": te.group.values,
                                "y_true": te.label.values, "proba": p, "y_pred": (p >= THRESHOLD).astype("int8")})
             met_hash.append({**row, **hash_metrics(pr)})

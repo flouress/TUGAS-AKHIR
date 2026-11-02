@@ -12,7 +12,7 @@ Sampel malware dikumpulkan dari IoTPOT dan dijalankan di sandbox berbasis QEMU u
 
 ## File yang dipakai
 
-`data/raw/<ARCH>/pcap.parquet` untuk ARM, MIPS, MIPSEL, dan x86. File ini disalin dari `../V2/data/raw/`. Tiap file berisi 42 kolom:
+`data/raw/<ARCH>/pcap.parquet` untuk ARM, MIPS, MIPSEL, dan x86, yaitu file PCAP dari unduhan resmi dataset. Tiap file berisi 42 kolom:
 
 | Kelompok | Kolom |
 |---|---|
@@ -29,8 +29,8 @@ Contoh komposisi ARM (dihitung dari file mentah): total 737.651 baris; Mirai 507
 1. **Filter kelas.** Hanya `Benign` (label 0) dan `Mirai` (label 1). Famili lain dan "Unknown" dibuang karena di luar ruang lingkup. Zhang dkk. (2026) juga menunjukkan bahwa memasukkan "Unknown" sebagai serangan menggeser skor.
 2. **Kolom identitas dibuang dari fitur.** `MalwareFamily` (sumber label), `Arch` (konstan), `Hash` (dipakai hanya untuk split dan analisis per hash). Data ini tidak berisi alamat IP, port, atau timestamp.
 3. **Nilai inf menjadi NaN.** Nilai kosong diisi median, dan median dihitung dari data latih saja (di tahap model, bukan di sini).
-4. **Baris berlabel konflik dibuang.** Jika satu vektor fitur yang persis sama muncul sebagai Benign dan sebagai Mirai, semua baris dengan vektor itu dibuang. Baris seperti ini tidak mungkin diklasifikasikan benar. Di V2 jumlahnya sangat kecil (76 baris di ARM, 2 di MIPSEL, 0 di MIPS dan x86).
-5. **Fitur konstan.** Dicari di data latih (script 02). Di V2: SMTP dan IRC konstan di semua arsitektur, dan SSH konstan di ARM, MIPS, MIPSEL.
+4. **Baris berlabel konflik dibuang.** Jika satu vektor fitur yang persis sama muncul sebagai Benign dan sebagai Mirai, semua baris dengan vektor itu dibuang. Baris seperti ini tidak mungkin diklasifikasikan benar. Zhang dkk. (2026) melaporkan jumlahnya sangat kecil di dataset ini (112 dari 3,17 juta baris). Jumlah per arsitektur dicatat di `output/reports/01_prepare_<ARCH>.json`.
+5. **Fitur konstan.** Dicari di data latih (script 02) dan dicatat di `splits/<ARCH>/split.json` (`constant_dropped`). Pada data mentah, kolom seperti SMTP dan IRC tampak tidak bervariasi, jadi kemungkinan besar akan terbuang.
 
 ## Definisi grup (unit split)
 
@@ -38,7 +38,7 @@ Kalau split hanya per hash, masih ada celah: dua hash berbeda bisa punya baris y
 
 ## Grup dominan
 
-Beberapa sampel Mirai menghasilkan sangat banyak baris. Di V2, dua grup Mirai di ARM berisi 29% dari seluruh baris Mirai. Kalau grup seperti itu jatuh ke test, metrik test akan didominasi satu sampel malware. Aturan V3: grup dengan lebih dari 1% baris kelasnya **selalu masuk data latih** dan tidak pernah dipakai sebagai fold validasi. Aturan ini ditetapkan sebelum hasil ada dan dicatat di `config.py` (`DOMINANT_FRAC`).
+Jumlah baris per hash sangat timpang. Zhang dkk. (2026) mencatat bahwa satu binary bisa menyumbang puluhan sampai ratusan window, dan beberapa sampel Mirai menyumbang jauh lebih banyak lagi. Kalau grup sebesar itu jatuh ke test, metrik test akan didominasi satu sampel malware. Aturannya: grup dengan lebih dari 1% baris kelasnya **selalu masuk data latih** dan tidak pernah dipakai sebagai fold validasi. Aturan ini bagian dari desain yang dikunci (`DOMINANT_FRAC` di `config.py`). Jumlah dan porsi grup dominan per arsitektur dicetak oleh script 02 dan dilaporkan di Bab IV.
 
 ## Catatan untuk bagian keterbatasan
 

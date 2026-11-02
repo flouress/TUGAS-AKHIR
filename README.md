@@ -2,7 +2,7 @@
 
 Repositori ini berisi eksperimen skripsi David Fachrezi (Informatika, Universitas Pembangunan Jaya). Pertanyaannya sederhana: pada data flow jaringan dari sandbox malware IoT, mana yang lebih baik membedakan trafik Benign dan Mirai, Random Forest atau XGBoost? Lalu, apa efek SMOTE-ENN dan seleksi fitur berbasis SHAP kalau masing-masing diuji terpisah? Evaluasi dilakukan **di dalam arsitektur** (ARM, MIPS, MIPSEL, x86). Model dilatih dan diuji pada arsitektur yang sama, jadi penelitian ini tidak mengklaim generalisasi lintas arsitektur.
 
-V3 adalah versi sederhana dari pipeline V2 (`../V2`). Lima script pendek menggantikan delapan belas script, dan analisis tambahan V2 (ablasi pembanding seleksi fitur, bootstrap, manifest) dibuang. Aturan anti kebocoran tetap dipertahankan.
+Pipeline sengaja dibuat ringkas: lima script pendek yang masing-masing bisa dijelaskan baris demi baris, dengan aturan anti kebocoran data yang diperiksa otomatis.
 
 ## Pertanyaan penelitian
 
@@ -15,10 +15,10 @@ V3 adalah versi sederhana dari pipeline V2 (`../V2`). Lima script pendek menggan
 
 ## Mulai cepat
 
-Semua perintah dijalankan dari folder `V3` dengan interpreter `.venv` milik V2. Versinya sama persis dengan `requirements.txt`. Python global **tidak** bisa dipakai karena versinya berbeda, dan script akan berhenti sendiri kalau dijalankan dengan Python global.
+Semua perintah dijalankan dari folder `V3` dengan interpreter `.venv` di folder ini. Versinya sama persis dengan `requirements.txt`. Python global **tidak** bisa dipakai karena versinya berbeda, dan script akan berhenti sendiri kalau dijalankan dengan Python global.
 
 ```powershell
-$PY = "D:\KULIAH\SINTA\V2\.venv\Scripts\python.exe"
+$PY = ".\.venv\Scripts\python.exe"
 & $PY audit/check_leakage.py                 # jalankan sebelum setiap tahap
 & $PY script/01_prepare.py --arch all
 & $PY script/02_split.py   --arch all
@@ -34,6 +34,7 @@ Panduan lengkap, perkiraan waktu, dan cara melanjutkan proses yang terhenti ada 
 ```
 V3/
 ├── README.md, CLAUDE.md, requirements.txt, .gitignore
+├── .venv/                         Python 3.13.7 + library sesuai requirements.txt (tidak masuk git)
 ├── data/raw/<ARCH>/pcap.parquet   data mentah (tidak masuk git)
 ├── data/processed/<ARCH>/         clean, train, test (tidak masuk git)
 ├── splits/<ARCH>/split.json       daftar hash latih/test, grup validasi per fold, daftar fitur
