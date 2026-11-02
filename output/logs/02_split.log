@@ -1,0 +1,24 @@
+[ARM] fitur: 36 (konstan dibuang: ['SMTP', 'SSH', 'IRC']); grup dominan: 2
+  train      benign   41,399 (1583 hash)  mirai  435,826 (2237 hash)  porsi Mirai 0.913
+  test       benign   10,353 (397 hash)  mirai   71,907 (558 hash)  porsi Mirai 0.874
+  fold0_val  benign   13,798 (528 hash)  mirai   95,870 (740 hash)  porsi Mirai 0.874
+  fold1_val  benign   13,806 (529 hash)  mirai   95,858 (744 hash)  porsi Mirai 0.874
+  fold2_val  benign   13,795 (526 hash)  mirai   95,857 (741 hash)  porsi Mirai 0.874
+[MIPS] fitur: 36 (konstan dibuang: ['SMTP', 'SSH', 'IRC']); grup dominan: 3
+  train      benign   67,167 (2094 hash)  mirai  493,702 (1300 hash)  porsi Mirai 0.880
+  test       benign   16,801 (523 hash)  mirai  108,808 (316 hash)  porsi Mirai 0.866
+  fold0_val  benign   22,395 (701 hash)  mirai  145,062 (426 hash)  porsi Mirai 0.866
+  fold1_val  benign   22,395 (697 hash)  mirai  145,100 (423 hash)  porsi Mirai 0.866
+  fold2_val  benign   22,377 (696 hash)  mirai  145,100 (417 hash)  porsi Mirai 0.866
+[MIPSEL] fitur: 36 (konstan dibuang: ['SMTP', 'SSH', 'IRC']); grup dominan: 4
+  train      benign   65,000 (2008 hash)  mirai  468,623 (1241 hash)  porsi Mirai 0.878
+  test       benign   16,253 (503 hash)  mirai  100,347 (293 hash)  porsi Mirai 0.861
+  fold0_val  benign   21,667 (669 hash)  mirai  133,779 (398 hash)  porsi Mirai 0.861
+  fold1_val  benign   21,667 (670 hash)  mirai  133,800 (400 hash)  porsi Mirai 0.861
+  fold2_val  benign   21,666 (669 hash)  mirai  133,804 (393 hash)  porsi Mirai 0.861
+[x86] fitur: 37 (konstan dibuang: ['SMTP', 'IRC']); grup dominan: 4
+  train      benign   66,097 (2056 hash)  mirai  259,716 (1330 hash)  porsi Mirai 0.797
+  test       benign   16,525 (514 hash)  mirai   60,092 (327 hash)  porsi Mirai 0.784
+  fold0_val  benign   22,025 (685 hash)  mirai   80,140 (435 hash)  porsi Mirai 0.784
+  fold1_val  benign   22,045 (686 hash)  mirai   80,159 (433 hash)  porsi Mirai 0.784
+  fold2_val  benign   22,027 (685 hash)  mirai   80,130 (439 hash)  porsi Mirai 0.784

@@ -1,0 +1,12 @@
+{
+ "arch": "x86",
+ "rows_benign_mirai": 402430,
+ "cells_nan_or_inf": 1380,
+ "conflict_rows_removed": 0,
+ "rows_benign": 82622,
+ "hashes_benign": 2570,
+ "groups_benign": 2570,
+ "rows_mirai": 319808,
+ "hashes_mirai": 1657,
+ "groups_mirai": 1578
+}

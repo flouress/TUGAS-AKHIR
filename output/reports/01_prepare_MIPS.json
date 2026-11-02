@@ -1,0 +1,12 @@
+{
+ "arch": "MIPS",
+ "rows_benign_mirai": 686478,
+ "cells_nan_or_inf": 1218,
+ "conflict_rows_removed": 0,
+ "rows_benign": 83968,
+ "hashes_benign": 2617,
+ "groups_benign": 2613,
+ "rows_mirai": 602510,
+ "hashes_mirai": 1616,
+ "groups_mirai": 1509
+}

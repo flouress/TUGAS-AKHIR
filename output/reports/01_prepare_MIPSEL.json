@@ -1,0 +1,12 @@
+{
+ "arch": "MIPSEL",
+ "rows_benign_mirai": 650225,
+ "cells_nan_or_inf": 1182,
+ "conflict_rows_removed": 2,
+ "rows_benign": 81253,
+ "hashes_benign": 2511,
+ "groups_benign": 2509,
+ "rows_mirai": 568970,
+ "hashes_mirai": 1534,
+ "groups_mirai": 1434
+}

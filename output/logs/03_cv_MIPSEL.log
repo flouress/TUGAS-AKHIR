@@ -1,0 +1,37 @@
+[MIPSEL] fold 0: latih 378,177 baris, validasi 155,446 baris
+  full_none_RF         f1_macro 0.9790  FN   1090  FP    496  (7.3 s)
+  full_smoteenn_RF     f1_macro 0.9780  FN   1558  FP    131  (368.4 s)
+  shap_none_RF         f1_macro 0.9784  FN   1098  FP    533  (5.8 s)
+  shap_smoteenn_RF     f1_macro 0.9775  FN   1580  FP    147  (306.1 s)
+  full_none_XGB        f1_macro 0.9804  FN   1164  FP    322  (3.4 s)
+  full_smoteenn_XGB    f1_macro 0.9779  FN   1579  FP    114  (352.7 s)
+  shap_none_XGB        f1_macro 0.9802  FN   1174  FP    325  (1.2 s)
+  shap_smoteenn_XGB    f1_macro 0.9779  FN   1577  FP    121  (287.3 s)
+[MIPSEL] fold 1: latih 378,156 baris, validasi 155,467 baris
+  full_none_RF         f1_macro 0.9800  FN   1003  FP    505  (7.5 s)
+  full_smoteenn_RF     f1_macro 0.9802  FN   1436  FP     83  (376.8 s)
+  shap_none_RF         f1_macro 0.9799  FN    995  FP    516  (5.6 s)
+  shap_smoteenn_RF     f1_macro 0.9799  FN   1462  FP     77  (309.4 s)
+  full_none_XGB        f1_macro 0.9827  FN   1033  FP    275  (2.2 s)
+  full_smoteenn_XGB    f1_macro 0.9804  FN   1438  FP     59  (355.4 s)
+  shap_none_XGB        f1_macro 0.9825  FN   1040  FP    285  (1.2 s)
+  shap_smoteenn_XGB    f1_macro 0.9802  FN   1465  FP     52  (289.1 s)
+[MIPSEL] fold 2: latih 378,153 baris, validasi 155,470 baris
+  full_none_RF         f1_macro 0.9789  FN   1139  FP    459  (7.2 s)
+  full_smoteenn_RF     f1_macro 0.9776  FN   1661  FP     59  (381.5 s)
+  shap_none_RF         f1_macro 0.9786  FN   1137  FP    480  (5.9 s)
+  shap_smoteenn_RF     f1_macro 0.9773  FN   1675  FP     72  (313.3 s)
+  full_none_XGB        f1_macro 0.9805  FN   1247  FP    238  (2.2 s)
+  full_smoteenn_XGB    f1_macro 0.9781  FN   1634  FP     51  (362.6 s)
+  shap_none_XGB        f1_macro 0.9805  FN   1230  FP    254  (1.3 s)
+  shap_smoteenn_XGB    f1_macro 0.9779  FN   1639  FP     58  (294.9 s)
+                   f1_macro_mean  f1_macro_std    fn_mean   fp_mean
+config                                                             
+full_none_RF              0.9793        0.0006  1077.3333  486.6667
+full_none_XGB             0.9812        0.0013  1148.0000  278.3333
+full_smoteenn_RF          0.9786        0.0014  1551.6667   91.0000
+full_smoteenn_XGB         0.9788        0.0014  1550.3333   74.6667
+shap_none_RF              0.9790        0.0008  1076.6667  509.6667
+shap_none_XGB             0.9811        0.0012  1148.0000  288.0000
+shap_smoteenn_RF          0.9782        0.0015  1572.3333   98.6667
+shap_smoteenn_XGB         0.9787        0.0013  1560.3333   77.0000

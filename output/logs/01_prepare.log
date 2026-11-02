@@ -1,0 +1,48 @@
+{
+ "arch": "ARM",
+ "rows_benign_mirai": 559563,
+ "cells_nan_or_inf": 1434,
+ "conflict_rows_removed": 78,
+ "rows_benign": 51752,
+ "hashes_benign": 1980,
+ "groups_benign": 1954,
+ "rows_mirai": 507733,
+ "hashes_mirai": 2795,
+ "groups_mirai": 2760
+}
+{
+ "arch": "MIPS",
+ "rows_benign_mirai": 686478,
+ "cells_nan_or_inf": 1218,
+ "conflict_rows_removed": 0,
+ "rows_benign": 83968,
+ "hashes_benign": 2617,
+ "groups_benign": 2613,
+ "rows_mirai": 602510,
+ "hashes_mirai": 1616,
+ "groups_mirai": 1509
+}
+{
+ "arch": "MIPSEL",
+ "rows_benign_mirai": 650225,
+ "cells_nan_or_inf": 1182,
+ "conflict_rows_removed": 2,
+ "rows_benign": 81253,
+ "hashes_benign": 2511,
+ "groups_benign": 2509,
+ "rows_mirai": 568970,
+ "hashes_mirai": 1534,
+ "groups_mirai": 1434
+}
+{
+ "arch": "x86",
+ "rows_benign_mirai": 402430,
+ "cells_nan_or_inf": 1380,
+ "conflict_rows_removed": 0,
+ "rows_benign": 82622,
+ "hashes_benign": 2570,
+ "groups_benign": 2570,
+ "rows_mirai": 319808,
+ "hashes_mirai": 1657,
+ "groups_mirai": 1578
+}

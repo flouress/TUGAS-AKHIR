@@ -1,0 +1,12 @@
+{
+ "arch": "ARM",
+ "rows_benign_mirai": 559563,
+ "cells_nan_or_inf": 1434,
+ "conflict_rows_removed": 78,
+ "rows_benign": 51752,
+ "hashes_benign": 1980,
+ "groups_benign": 1954,
+ "rows_mirai": 507733,
+ "hashes_mirai": 2795,
+ "groups_mirai": 2760
+}
