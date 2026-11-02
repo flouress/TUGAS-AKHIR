@@ -1,0 +1,6 @@
+data/
+output/*/test/models/
+*.joblib
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
