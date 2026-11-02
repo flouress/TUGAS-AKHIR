@@ -1,0 +1,16 @@
+[ARM] model final full_none_RF: 36 fitur, 9.5 s
+[ARM] model final full_smoteenn_RF: 36 fitur, 622.7 s
+[ARM] model final shap_none_RF: 17 fitur, 7.8 s
+[ARM] model final shap_smoteenn_RF: 17 fitur, 514.4 s
+[ARM] model final full_none_XGB: 36 fitur, 4.0 s
+[ARM] model final full_smoteenn_XGB: 36 fitur, 603.9 s
+[ARM] model final shap_none_XGB: 15 fitur, 1.5 s
+[ARM] model final shap_smoteenn_XGB: 15 fitur, 26.4 s
+  full_none_RF         f1_macro 0.8156  FN   3898  FP   3018
+  full_smoteenn_RF     f1_macro 0.8417  FN   7173  FP    131
+  shap_none_RF         f1_macro 0.8151  FN   3894  FP   3034
+  shap_smoteenn_RF     f1_macro 0.8414  FN   7174  FP    143
+  full_none_XGB        f1_macro 0.8388  FN   4852  FP   1720
+  full_smoteenn_XGB    f1_macro 0.8401  FN   7421  FP     30
+  shap_none_XGB        f1_macro 0.8374  FN   4779  FP   1813
+  shap_smoteenn_XGB    f1_macro 0.8392  FN   7466  FP     34

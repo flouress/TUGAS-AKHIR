@@ -1,0 +1,16 @@
+[MIPSEL] model final full_none_RF: 36 fitur, 11.3 s
+[MIPSEL] model final full_smoteenn_RF: 36 fitur, 722.5 s
+[MIPSEL] model final shap_none_RF: 17 fitur, 8.2 s
+[MIPSEL] model final shap_smoteenn_RF: 17 fitur, 590.5 s
+[MIPSEL] model final full_none_XGB: 36 fitur, 4.5 s
+[MIPSEL] model final full_smoteenn_XGB: 36 fitur, 702.6 s
+[MIPSEL] model final shap_none_XGB: 17 fitur, 1.9 s
+[MIPSEL] model final shap_smoteenn_XGB: 17 fitur, 576.3 s
+  full_none_RF         f1_macro 0.9787  FN    825  FP    380
+  full_smoteenn_RF     f1_macro 0.9791  FN   1146  FP     56
+  shap_none_RF         f1_macro 0.9780  FN    822  FP    420
+  shap_smoteenn_RF     f1_macro 0.9785  FN   1178  FP     62
+  full_none_XGB        f1_macro 0.9806  FN    883  FP    220
+  full_smoteenn_XGB    f1_macro 0.9791  FN   1167  FP     35
+  shap_none_XGB        f1_macro 0.9806  FN    878  FP    224
+  shap_smoteenn_XGB    f1_macro 0.9787  FN   1192  FP     36

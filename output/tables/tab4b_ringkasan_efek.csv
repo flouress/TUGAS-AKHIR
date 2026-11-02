@@ -1,0 +1,61 @@
+efek,model,features,resampling,metrik,arsitektur_jelas,selisih_rata2_4arch
+RQ1: XGB - RF,,full,none,balanced_acc,4,0.0175
+RQ1: XGB - RF,,full,none,f1_macro,4,0.007675
+RQ1: XGB - RF,,full,none,fn,4,357.666675
+RQ1: XGB - RF,,full,none,fp,4,-596.16665
+RQ1: XGB - RF,,full,none,mcc,4,0.0173
+RQ1: XGB - RF,,full,smoteenn,balanced_acc,4,0.00125
+RQ1: XGB - RF,,full,smoteenn,f1_macro,2,-0.0002
+RQ1: XGB - RF,,full,smoteenn,fn,3,89.91665
+RQ1: XGB - RF,,full,smoteenn,fp,4,-57.833325
+RQ1: XGB - RF,,full,smoteenn,mcc,3,0.00035
+RQ1: XGB - RF,,shap,none,balanced_acc,4,0.017325
+RQ1: XGB - RF,,shap,none,f1_macro,4,0.0076
+RQ1: XGB - RF,,shap,none,fn,4,355.25
+RQ1: XGB - RF,,shap,none,fp,4,-594.5
+RQ1: XGB - RF,,shap,none,mcc,4,0.0171
+RQ1: XGB - RF,,shap,smoteenn,balanced_acc,4,0.001275
+RQ1: XGB - RF,,shap,smoteenn,f1_macro,3,-0.000325
+RQ1: XGB - RF,,shap,smoteenn,fn,3,105.750025
+RQ1: XGB - RF,,shap,smoteenn,fp,4,-63.58335
+RQ1: XGB - RF,,shap,smoteenn,mcc,2,0.000275
+RQ2: SMOTE-ENN - tanpa,RF,full,,balanced_acc,4,0.03705
+RQ2: SMOTE-ENN - tanpa,RF,full,,f1_macro,2,0.007574999999999999
+RQ2: SMOTE-ENN - tanpa,RF,full,,fn,4,1477.5
+RQ2: SMOTE-ENN - tanpa,RF,full,,fp,4,-1356.75
+RQ2: SMOTE-ENN - tanpa,RF,full,,mcc,2,0.024775000000000002
+RQ2: SMOTE-ENN - tanpa,RF,shap,,balanced_acc,4,0.03725
+RQ2: SMOTE-ENN - tanpa,RF,shap,,f1_macro,3,0.0075
+RQ2: SMOTE-ENN - tanpa,RF,shap,,fn,4,1499.333325
+RQ2: SMOTE-ENN - tanpa,RF,shap,,fp,4,-1369.749975
+RQ2: SMOTE-ENN - tanpa,RF,shap,,mcc,2,0.024675000000000002
+RQ2: SMOTE-ENN - tanpa,XGB,full,,balanced_acc,4,0.020775000000000002
+RQ2: SMOTE-ENN - tanpa,XGB,full,,f1_macro,4,-0.0002999999999999999
+RQ2: SMOTE-ENN - tanpa,XGB,full,,fn,4,1209.75
+RQ2: SMOTE-ENN - tanpa,XGB,full,,fp,4,-818.416675
+RQ2: SMOTE-ENN - tanpa,XGB,full,,mcc,4,0.00785
+RQ2: SMOTE-ENN - tanpa,XGB,shap,,balanced_acc,4,0.0212
+RQ2: SMOTE-ENN - tanpa,XGB,shap,,f1_macro,4,-0.0004249999999999998
+RQ2: SMOTE-ENN - tanpa,XGB,shap,,fn,4,1249.8333
+RQ2: SMOTE-ENN - tanpa,XGB,shap,,fp,4,-838.833325
+RQ2: SMOTE-ENN - tanpa,XGB,shap,,mcc,4,0.00785
+RQ3: SHAP - semua fitur,RF,,none,balanced_acc,2,-0.00045
+RQ3: SHAP - semua fitur,RF,,none,f1_macro,3,-0.0003
+RQ3: SHAP - semua fitur,RF,,none,fn,3,5.333325
+RQ3: SHAP - semua fitur,RF,,none,fp,2,17.833325
+RQ3: SHAP - semua fitur,RF,,none,mcc,3,-0.0006749999999999999
+RQ3: SHAP - semua fitur,RF,,smoteenn,balanced_acc,1,-0.00025
+RQ3: SHAP - semua fitur,RF,,smoteenn,f1_macro,3,-0.000425
+RQ3: SHAP - semua fitur,RF,,smoteenn,fn,3,27.166674999999998
+RQ3: SHAP - semua fitur,RF,,smoteenn,fp,1,4.833324999999999
+RQ3: SHAP - semua fitur,RF,,smoteenn,mcc,3,-0.00075
+RQ3: SHAP - semua fitur,XGB,,none,balanced_acc,1,-0.0006
+RQ3: SHAP - semua fitur,XGB,,none,f1_macro,1,-0.000425
+RQ3: SHAP - semua fitur,XGB,,none,fn,0,2.916675
+RQ3: SHAP - semua fitur,XGB,,none,fp,1,19.5
+RQ3: SHAP - semua fitur,XGB,,none,mcc,1,-0.00085
+RQ3: SHAP - semua fitur,XGB,,smoteenn,balanced_acc,2,-0.00017500000000000003
+RQ3: SHAP - semua fitur,XGB,,smoteenn,f1_macro,3,-0.00055
+RQ3: SHAP - semua fitur,XGB,,smoteenn,fn,2,43.0
+RQ3: SHAP - semua fitur,XGB,,smoteenn,fp,1,-0.9166500000000001
+RQ3: SHAP - semua fitur,XGB,,smoteenn,mcc,3,-0.0008500000000000001

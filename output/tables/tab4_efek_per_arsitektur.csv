@@ -1,0 +1,241 @@
+efek,arch,features,resampling,metrik,selisih_rata2,std_selisih,jelas,model
+RQ1: XGB - RF,ARM,full,none,f1_macro,0.0244,0.0027,True,
+RQ1: XGB - RF,ARM,full,none,balanced_acc,0.0558,0.0046,True,
+RQ1: XGB - RF,ARM,full,none,mcc,0.056,0.0056,True,
+RQ1: XGB - RF,ARM,full,none,fn,1206.3333,76.2518,True,
+RQ1: XGB - RF,ARM,full,none,fp,-1713.3333,137.2309,True,
+RQ1: XGB - RF,ARM,full,smoteenn,f1_macro,-0.001,0.0003,True,
+RQ1: XGB - RF,ARM,full,smoteenn,balanced_acc,0.0032,0.0001,True,
+RQ1: XGB - RF,ARM,full,smoteenn,mcc,0.0006,0.0004,True,
+RQ1: XGB - RF,ARM,full,smoteenn,fn,272.3333,30.0056,True,
+RQ1: XGB - RF,ARM,full,smoteenn,fp,-127.0,5.5678,True,
+RQ1: XGB - RF,ARM,shap,none,f1_macro,0.0229,0.0021,True,
+RQ1: XGB - RF,ARM,shap,none,balanced_acc,0.0542,0.0025,True,
+RQ1: XGB - RF,ARM,shap,none,mcc,0.053,0.004,True,
+RQ1: XGB - RF,ARM,shap,none,fn,1249.3333,99.3596,True,
+RQ1: XGB - RF,ARM,shap,none,fp,-1675.3333,71.2344,True,
+RQ1: XGB - RF,ARM,shap,smoteenn,f1_macro,-0.0021,0.0006,True,
+RQ1: XGB - RF,ARM,shap,smoteenn,balanced_acc,0.0028,0.0005,True,
+RQ1: XGB - RF,ARM,shap,smoteenn,mcc,-0.0009,0.001,False,
+RQ1: XGB - RF,ARM,shap,smoteenn,fn,359.6667,27.4287,True,
+RQ1: XGB - RF,ARM,shap,smoteenn,fp,-130.3333,9.609,True,
+RQ1: XGB - RF,MIPS,full,none,f1_macro,0.0018,0.0001,True,
+RQ1: XGB - RF,MIPS,full,none,balanced_acc,0.0045,0.0005,True,
+RQ1: XGB - RF,MIPS,full,none,mcc,0.0038,0.0002,True,
+RQ1: XGB - RF,MIPS,full,none,fn,82.6667,24.0069,True,
+RQ1: XGB - RF,MIPS,full,none,fp,-216.0,26.5141,True,
+RQ1: XGB - RF,MIPS,full,smoteenn,f1_macro,0.0003,0.0001,True,
+RQ1: XGB - RF,MIPS,full,smoteenn,balanced_acc,0.0004,0.0001,True,
+RQ1: XGB - RF,MIPS,full,smoteenn,mcc,0.0007,0.0001,True,
+RQ1: XGB - RF,MIPS,full,smoteenn,fn,-8.6667,7.2342,True,
+RQ1: XGB - RF,MIPS,full,smoteenn,fp,-18.0,3.6056,True,
+RQ1: XGB - RF,MIPS,shap,none,f1_macro,0.0023,0.0005,True,
+RQ1: XGB - RF,MIPS,shap,none,balanced_acc,0.0049,0.0007,True,
+RQ1: XGB - RF,MIPS,shap,none,mcc,0.0047,0.0009,True,
+RQ1: XGB - RF,MIPS,shap,none,fn,58.6667,26.3881,True,
+RQ1: XGB - RF,MIPS,shap,none,fp,-230.3333,33.5012,True,
+RQ1: XGB - RF,MIPS,shap,smoteenn,f1_macro,0.0005,0.0001,True,
+RQ1: XGB - RF,MIPS,shap,smoteenn,balanced_acc,0.0005,0.0001,True,
+RQ1: XGB - RF,MIPS,shap,smoteenn,mcc,0.001,0.0002,True,
+RQ1: XGB - RF,MIPS,shap,smoteenn,fn,-18.3333,1.1547,True,
+RQ1: XGB - RF,MIPS,shap,smoteenn,fp,-19.6667,5.8595,True,
+RQ1: XGB - RF,MIPSEL,full,none,f1_macro,0.0019,0.0007,True,
+RQ1: XGB - RF,MIPSEL,full,none,balanced_acc,0.0045,0.0007,True,
+RQ1: XGB - RF,MIPSEL,full,none,mcc,0.004,0.0014,True,
+RQ1: XGB - RF,MIPSEL,full,none,fn,70.6667,39.1067,True,
+RQ1: XGB - RF,MIPSEL,full,none,fp,-208.3333,30.0721,True,
+RQ1: XGB - RF,MIPSEL,full,smoteenn,f1_macro,0.0002,0.0002,False,
+RQ1: XGB - RF,MIPSEL,full,smoteenn,balanced_acc,0.0004,0.0001,True,
+RQ1: XGB - RF,MIPSEL,full,smoteenn,mcc,0.0005,0.0005,True,
+RQ1: XGB - RF,MIPSEL,full,smoteenn,fn,-1.3333,24.173,False,
+RQ1: XGB - RF,MIPSEL,full,smoteenn,fp,-16.3333,8.0208,True,
+RQ1: XGB - RF,MIPSEL,shap,none,f1_macro,0.0021,0.0004,True,
+RQ1: XGB - RF,MIPSEL,shap,none,balanced_acc,0.0048,0.0003,True,
+RQ1: XGB - RF,MIPSEL,shap,none,mcc,0.0043,0.0008,True,
+RQ1: XGB - RF,MIPSEL,shap,none,fn,71.3333,24.3379,True,
+RQ1: XGB - RF,MIPSEL,shap,none,fp,-221.6667,12.0968,True,
+RQ1: XGB - RF,MIPSEL,shap,smoteenn,f1_macro,0.0004,0.0002,True,
+RQ1: XGB - RF,MIPSEL,shap,smoteenn,balanced_acc,0.0005,0.0001,True,
+RQ1: XGB - RF,MIPSEL,shap,smoteenn,mcc,0.0009,0.0003,True,
+RQ1: XGB - RF,MIPSEL,shap,smoteenn,fn,-12.0,21.0,False,
+RQ1: XGB - RF,MIPSEL,shap,smoteenn,fp,-21.6667,6.6583,True,
+RQ1: XGB - RF,x86,full,none,f1_macro,0.0026,0.0002,True,
+RQ1: XGB - RF,x86,full,none,balanced_acc,0.0052,0.0005,True,
+RQ1: XGB - RF,x86,full,none,mcc,0.0054,0.0004,True,
+RQ1: XGB - RF,x86,full,none,fn,71.0,13.5277,True,
+RQ1: XGB - RF,x86,full,none,fp,-247.0,23.388,True,
+RQ1: XGB - RF,x86,full,smoteenn,f1_macro,-0.0003,0.0006,False,
+RQ1: XGB - RF,x86,full,smoteenn,balanced_acc,0.001,0.0005,True,
+RQ1: XGB - RF,x86,full,smoteenn,mcc,-0.0004,0.0011,False,
+RQ1: XGB - RF,x86,full,smoteenn,fn,97.3333,28.589,True,
+RQ1: XGB - RF,x86,full,smoteenn,fp,-70.0,18.3303,True,
+RQ1: XGB - RF,x86,shap,none,f1_macro,0.0031,0.0005,True,
+RQ1: XGB - RF,x86,shap,none,balanced_acc,0.0054,0.0005,True,
+RQ1: XGB - RF,x86,shap,none,mcc,0.0064,0.0009,True,
+RQ1: XGB - RF,x86,shap,none,fn,41.6667,13.8684,True,
+RQ1: XGB - RF,x86,shap,none,fp,-250.6667,20.306,True,
+RQ1: XGB - RF,x86,shap,smoteenn,f1_macro,-0.0001,0.0001,False,
+RQ1: XGB - RF,x86,shap,smoteenn,balanced_acc,0.0013,0.0001,True,
+RQ1: XGB - RF,x86,shap,smoteenn,mcc,0.0001,0.0002,False,
+RQ1: XGB - RF,x86,shap,smoteenn,fn,93.6667,10.7858,True,
+RQ1: XGB - RF,x86,shap,smoteenn,fp,-82.6667,7.0946,True,
+RQ2: SMOTE-ENN - tanpa,ARM,full,,f1_macro,0.0329,0.0039,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,full,,balanced_acc,0.1249,0.0048,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,full,,mcc,0.1023,0.0074,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,full,,fn,4261.6667,80.2517,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,full,,fp,-4061.0,124.1088,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,f1_macro,0.0324,0.0038,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,balanced_acc,0.1249,0.0047,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,mcc,0.1014,0.0073,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,fn,4319.0,86.6545,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,fp,-4069.3333,122.916,True,RF
+RQ2: SMOTE-ENN - tanpa,ARM,full,,f1_macro,0.0076,0.0015,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,full,,balanced_acc,0.0723,0.0018,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,full,,mcc,0.0469,0.0029,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,full,,fn,3327.6667,82.6458,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,full,,fp,-2474.6667,48.9524,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,f1_macro,0.0074,0.003,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,balanced_acc,0.0736,0.0052,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,mcc,0.0474,0.0064,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,fn,3429.3333,79.5131,True,XGB
+RQ2: SMOTE-ENN - tanpa,ARM,shap,,fp,-2524.3333,149.9878,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,f1_macro,-0.0003,0.0004,False,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,balanced_acc,0.0083,0.0009,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,mcc,0.0,0.0009,False,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,fn,505.0,13.0,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,fp,-451.0,42.72,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,f1_macro,0.0,0.0005,False,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,balanced_acc,0.0089,0.0008,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,mcc,0.0007,0.001,False,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,fn,509.3333,9.8658,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,fp,-479.3333,36.0185,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,f1_macro,-0.0018,0.0003,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,balanced_acc,0.0042,0.0005,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,mcc,-0.003,0.0006,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,fn,413.6667,7.2342,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,full,,fp,-253.0,20.0749,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,f1_macro,-0.0018,0.0003,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,balanced_acc,0.0045,0.0001,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,mcc,-0.003,0.0005,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,fn,432.3333,20.108,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPS,shap,,fp,-268.6667,4.1633,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,f1_macro,-0.0007,0.0008,False,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,balanced_acc,0.0074,0.0007,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,mcc,-0.0008,0.0015,False,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,fn,474.3333,44.8367,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,fp,-395.6667,28.746,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,f1_macro,-0.0007,0.0007,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,balanced_acc,0.0076,0.0007,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,mcc,-0.0009,0.0013,False,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,fn,495.6667,37.421,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,fp,-411.0,26.6271,True,RF
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,f1_macro,-0.0024,0.0001,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,balanced_acc,0.0032,0.0003,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,mcc,-0.0043,0.0002,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,fn,402.3333,14.1892,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,full,,fp,-203.6667,14.9778,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,f1_macro,-0.0024,0.0001,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,balanced_acc,0.0033,0.0004,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,mcc,-0.0043,0.0002,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,fn,412.3333,11.3725,True,XGB
+RQ2: SMOTE-ENN - tanpa,MIPSEL,shap,,fp,-211.0,19.4679,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,full,,f1_macro,-0.0016,0.0002,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,full,,balanced_acc,0.0076,0.0002,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,full,,mcc,-0.0024,0.0004,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,full,,fn,669.0,13.7477,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,full,,fp,-519.3333,8.0208,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,shap,,f1_macro,-0.0017,0.0003,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,shap,,balanced_acc,0.0076,0.0005,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,shap,,mcc,-0.0025,0.0006,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,shap,,fn,673.3333,7.3711,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,shap,,fp,-519.3333,21.4554,True,RF
+RQ2: SMOTE-ENN - tanpa,x86,full,,f1_macro,-0.0046,0.0004,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,full,,balanced_acc,0.0034,0.0003,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,full,,mcc,-0.0082,0.0007,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,full,,fn,695.3333,38.1357,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,full,,fp,-342.3333,18.5562,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,shap,,f1_macro,-0.0049,0.0002,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,shap,,balanced_acc,0.0034,0.0002,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,shap,,mcc,-0.0087,0.0004,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,shap,,fn,725.3333,10.5987,True,XGB
+RQ2: SMOTE-ENN - tanpa,x86,shap,,fp,-351.3333,7.3711,True,XGB
+RQ3: SHAP - semua fitur,ARM,,none,f1_macro,0.0003,0.0008,False,RF
+RQ3: SHAP - semua fitur,ARM,,none,balanced_acc,-0.0001,0.0007,False,RF
+RQ3: SHAP - semua fitur,ARM,,none,mcc,0.0005,0.0015,False,RF
+RQ3: SHAP - semua fitur,ARM,,none,fn,-30.3333,24.4199,True,RF
+RQ3: SHAP - semua fitur,ARM,,none,fp,6.3333,17.6163,False,RF
+RQ3: SHAP - semua fitur,ARM,,smoteenn,f1_macro,-0.0003,0.0004,False,RF
+RQ3: SHAP - semua fitur,ARM,,smoteenn,balanced_acc,-0.0001,0.0004,False,RF
+RQ3: SHAP - semua fitur,ARM,,smoteenn,mcc,-0.0004,0.0007,False,RF
+RQ3: SHAP - semua fitur,ARM,,smoteenn,fn,27.0,27.5136,False,RF
+RQ3: SHAP - semua fitur,ARM,,smoteenn,fp,-2.0,12.1655,False,RF
+RQ3: SHAP - semua fitur,ARM,,none,f1_macro,-0.0012,0.0016,False,XGB
+RQ3: SHAP - semua fitur,ARM,,none,balanced_acc,-0.0017,0.0045,False,XGB
+RQ3: SHAP - semua fitur,ARM,,none,mcc,-0.0025,0.004,False,XGB
+RQ3: SHAP - semua fitur,ARM,,none,fn,12.6667,152.1721,False,XGB
+RQ3: SHAP - semua fitur,ARM,,none,fp,44.3333,143.5142,False,XGB
+RQ3: SHAP - semua fitur,ARM,,smoteenn,f1_macro,-0.0014,0.0002,True,XGB
+RQ3: SHAP - semua fitur,ARM,,smoteenn,balanced_acc,-0.0004,0.0002,True,XGB
+RQ3: SHAP - semua fitur,ARM,,smoteenn,mcc,-0.002,0.0004,True,XGB
+RQ3: SHAP - semua fitur,ARM,,smoteenn,fn,114.3333,11.9304,True,XGB
+RQ3: SHAP - semua fitur,ARM,,smoteenn,fp,-5.3333,3.5119,True,XGB
+RQ3: SHAP - semua fitur,MIPS,,none,f1_macro,-0.0006,0.0002,True,RF
+RQ3: SHAP - semua fitur,MIPS,,none,balanced_acc,-0.0007,0.0004,True,RF
+RQ3: SHAP - semua fitur,MIPS,,none,mcc,-0.0013,0.0004,True,RF
+RQ3: SHAP - semua fitur,MIPS,,none,fn,22.3333,4.7258,True,RF
+RQ3: SHAP - semua fitur,MIPS,,none,fp,27.6667,20.0333,True,RF
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,f1_macro,-0.0003,0.0002,True,RF
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,balanced_acc,-0.0001,0.0002,False,RF
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,mcc,-0.0006,0.0004,True,RF
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,fn,26.6667,11.7189,True,RF
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,fp,-0.6667,6.3509,False,RF
+RQ3: SHAP - semua fitur,MIPS,,none,f1_macro,-0.0002,0.0003,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,none,balanced_acc,-0.0003,0.0004,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,none,mcc,-0.0003,0.0007,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,none,fn,-1.6667,19.3993,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,none,fp,13.3333,15.6312,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,f1_macro,-0.0002,0.0002,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,balanced_acc,-0.0,0.0,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,mcc,-0.0003,0.0004,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,fn,17.0,18.3576,False,XGB
+RQ3: SHAP - semua fitur,MIPS,,smoteenn,fp,-2.3333,3.5119,False,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,none,f1_macro,-0.0003,0.0003,True,RF
+RQ3: SHAP - semua fitur,MIPSEL,,none,balanced_acc,-0.0005,0.0003,True,RF
+RQ3: SHAP - semua fitur,MIPSEL,,none,mcc,-0.0006,0.0006,True,RF
+RQ3: SHAP - semua fitur,MIPSEL,,none,fn,-0.6667,8.0829,False,RF
+RQ3: SHAP - semua fitur,MIPSEL,,none,fp,23.0,13.1149,True,RF
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,f1_macro,-0.0004,0.0001,True,RF
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,balanced_acc,-0.0003,0.0003,False,RF
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,mcc,-0.0007,0.0003,True,RF
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,fn,20.6667,6.1101,True,RF
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,fp,7.6667,11.9304,False,RF
+RQ3: SHAP - semua fitur,MIPSEL,,none,f1_macro,-0.0001,0.0001,True,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,none,balanced_acc,-0.0002,0.0001,True,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,none,mcc,-0.0003,0.0002,True,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,none,fn,0.0,14.7986,False,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,none,fp,9.6667,6.5064,True,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,f1_macro,-0.0002,0.0001,True,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,balanced_acc,-0.0001,0.0001,False,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,mcc,-0.0003,0.0002,True,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,fn,10.0,15.1327,False,XGB
+RQ3: SHAP - semua fitur,MIPSEL,,smoteenn,fp,2.3333,8.0829,False,XGB
+RQ3: SHAP - semua fitur,x86,,none,f1_macro,-0.0006,0.0005,True,RF
+RQ3: SHAP - semua fitur,x86,,none,balanced_acc,-0.0005,0.0007,False,RF
+RQ3: SHAP - semua fitur,x86,,none,mcc,-0.0013,0.0011,True,RF
+RQ3: SHAP - semua fitur,x86,,none,fn,30.0,14.7309,True,RF
+RQ3: SHAP - semua fitur,x86,,none,fp,14.3333,25.7358,False,RF
+RQ3: SHAP - semua fitur,x86,,smoteenn,f1_macro,-0.0007,0.0004,True,RF
+RQ3: SHAP - semua fitur,x86,,smoteenn,balanced_acc,-0.0005,0.0003,True,RF
+RQ3: SHAP - semua fitur,x86,,smoteenn,mcc,-0.0013,0.0008,True,RF
+RQ3: SHAP - semua fitur,x86,,smoteenn,fn,34.3333,25.697,True,RF
+RQ3: SHAP - semua fitur,x86,,smoteenn,fp,14.3333,11.0151,True,RF
+RQ3: SHAP - semua fitur,x86,,none,f1_macro,-0.0002,0.0003,False,XGB
+RQ3: SHAP - semua fitur,x86,,none,balanced_acc,-0.0002,0.0005,False,XGB
+RQ3: SHAP - semua fitur,x86,,none,mcc,-0.0003,0.0005,False,XGB
+RQ3: SHAP - semua fitur,x86,,none,fn,0.6667,14.5029,False,XGB
+RQ3: SHAP - semua fitur,x86,,none,fp,10.6667,24.4199,False,XGB
+RQ3: SHAP - semua fitur,x86,,smoteenn,f1_macro,-0.0004,0.0002,True,XGB
+RQ3: SHAP - semua fitur,x86,,smoteenn,balanced_acc,-0.0002,0.0002,True,XGB
+RQ3: SHAP - semua fitur,x86,,smoteenn,mcc,-0.0008,0.0005,True,XGB
+RQ3: SHAP - semua fitur,x86,,smoteenn,fn,30.6667,14.1539,True,XGB
+RQ3: SHAP - semua fitur,x86,,smoteenn,fp,1.6667,7.7675,False,XGB

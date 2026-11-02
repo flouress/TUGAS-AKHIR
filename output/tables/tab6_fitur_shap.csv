@@ -1,0 +1,9 @@
+arch,model,n_fitur_shap,fitur
+ARM,RF,17,"TCP, Header_Length, Rate, IAT, syn_count, syn_flag_number, UDP, Min, Tot sum, AVG, Tot size, DHCP, Telnet, DNS, Protocol Type, Variance, Std"
+ARM,XGB,15,"syn_flag_number, TCP, Telnet, UDP, IAT, Rate, Min, DHCP, Time_To_Live, ack_flag_number, Header_Length, Number, HTTP, AVG, Tot sum"
+MIPS,RF,17,"TCP, Telnet, syn_flag_number, syn_count, Header_Length, Rate, UDP, IAT, Tot size, Tot sum, Protocol Type, Min, AVG, DHCP, DNS, HTTP, Variance"
+MIPS,XGB,17,"syn_flag_number, Telnet, TCP, DHCP, Rate, IAT, UDP, Time_To_Live, DNS, Min, Std, AVG, ICMP, HTTP, ack_count, Tot sum, ARP"
+MIPSEL,RF,17,"TCP, syn_flag_number, Telnet, syn_count, Header_Length, UDP, Rate, IAT, Tot sum, Tot size, Protocol Type, Min, AVG, DHCP, DNS, HTTP, Variance"
+MIPSEL,XGB,17,"syn_flag_number, Telnet, TCP, DHCP, Rate, IAT, Time_To_Live, UDP, Min, Header_Length, DNS, ack_flag_number, ack_count, HTTP, Std, ARP, AVG"
+x86,RF,19,"TCP, syn_count, Header_Length, syn_flag_number, Telnet, IAT, UDP, Rate, Protocol Type, DHCP, Tot size, Tot sum, Min, HTTP, rst_flag_number, AVG, DNS, Std, Variance"
+x86,XGB,17,"TCP, syn_flag_number, Telnet, DHCP, IAT, Rate, UDP, Std, DNS, Time_To_Live, Min, AVG, HTTP, ack_flag_number, Tot sum, Max, ICMP"

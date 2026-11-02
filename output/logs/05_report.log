@@ -1,0 +1,2 @@
+Tabel: ['tab1_data.csv', 'tab2_cv.csv', 'tab3_test.csv', 'tab4_efek_per_arsitektur.csv', 'tab4b_ringkasan_efek.csv', 'tab5_test_per_hash.csv', 'tab6_fitur_shap.csv', 'tab7_jaccard_fitur.csv']
+Gambar: ['fig1_test_f1_fn_fp.png', 'fig2_confusion_test.png', 'fig3_roc_test.png', 'fig4_shap_top10.png']

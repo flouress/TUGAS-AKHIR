@@ -1,0 +1,4 @@
+ARM exit=0
+MIPS exit=0
+MIPSEL exit=0
+x86 exit=0

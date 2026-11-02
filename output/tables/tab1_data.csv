@@ -1,0 +1,17 @@
+arch,bagian,kelas,rows,hashes,groups,n_fitur
+ARM,train,benign,41399,1583,1563,
+ARM,train,mirai,435826,2237,2210,
+ARM,test,benign,10353,397,391,
+ARM,test,mirai,71907,558,550,36.0
+MIPS,train,benign,67167,2094,2090,
+MIPS,train,mirai,493702,1300,1208,
+MIPS,test,benign,16801,523,523,
+MIPS,test,mirai,108808,316,301,36.0
+MIPSEL,train,benign,65000,2008,2007,
+MIPSEL,train,mirai,468623,1241,1149,
+MIPSEL,test,benign,16253,503,502,
+MIPSEL,test,mirai,100347,293,285,36.0
+x86,train,benign,66097,2056,2056,
+x86,train,mirai,259716,1330,1263,
+x86,test,benign,16525,514,514,
+x86,test,mirai,60092,327,315,37.0

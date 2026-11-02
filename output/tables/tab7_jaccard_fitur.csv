@@ -1,0 +1,23 @@
+model,arch_1,arch_2,jaccard,fitur_bersama
+RF,ARM,MIPS,0.889,
+RF,ARM,MIPSEL,0.889,
+RF,ARM,x86,0.895,
+RF,MIPS,MIPSEL,1.0,
+RF,MIPS,x86,0.895,
+RF,MIPSEL,x86,0.895,
+RF,semua,4 arsitektur,,"AVG, DHCP, DNS, Header_Length, IAT, Min, Protocol Type, Rate, TCP, Telnet, Tot size, Tot sum, UDP, Variance, syn_count, syn_flag_number"
+XGB,ARM,MIPS,0.6,
+XGB,ARM,MIPSEL,0.684,
+XGB,ARM,x86,0.684,
+XGB,MIPS,MIPSEL,0.789,
+XGB,MIPS,x86,0.789,
+XGB,MIPSEL,x86,0.7,
+XGB,semua,4 arsitektur,,"AVG, DHCP, HTTP, IAT, Min, Rate, TCP, Telnet, Time_To_Live, UDP, syn_flag_number"
+RF,ARM,antar fold,0.886,
+XGB,ARM,antar fold,0.736,
+RF,MIPS,antar fold,0.926,
+XGB,MIPS,antar fold,0.794,
+RF,MIPSEL,antar fold,1.0,
+XGB,MIPSEL,antar fold,0.793,
+RF,x86,antar fold,0.965,
+XGB,x86,antar fold,0.759,
