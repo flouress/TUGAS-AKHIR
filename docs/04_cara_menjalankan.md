@@ -23,7 +23,7 @@ Jalankan `& $PY audit/check_leakage.py` sebelum setiap langkah. Jika keluar deng
 | 4 | `& $PY script/04_final_test.py --arch ARM` (lalu lainnya) | `output/<ARCH>/test/` | sekitar 1 jam per arsitektur |
 | 5 | `& $PY script/05_report.py` | `output/tables/`, `output/figures/` | 1 menit |
 
-Perkiraan waktu dihitung kasar dari ukuran data (SMOTE-ENN dengan KNN pada sekitar 800 ribu baris butuh beberapa menit per fit; SHAP RF sekitar setengah detik per baris). Angka ini hanya perkiraan dan akan tercatat di kolom `fit_time_s`. MIPS dan MIPSEL lebih besar dari ARM, x86 lebih kecil. Total untuk empat arsitektur kira-kira 8 sampai 12 jam, dan boleh dicicil.
+Perkiraan waktu dihitung kasar dari ukuran data (SMOTE-ENN dengan KNN pada sekitar 800 ribu baris butuh beberapa menit per fit; SHAP RF sekitar setengah detik per baris). Angka ini hanya perkiraan dan akan tercatat di kolom `fit_time_s`. MIPS dan MIPSEL lebih besar dari ARM, x86 lebih kecil. Waktu sebenarnya pada run ini (2 November 2026): tahap 03 selama 4 jam 21 menit (ARM 78, MIPS 82, MIPSEL 75, x86 26 menit) dan tahap 04 selama 2 jam 38 menit (ARM 41, MIPS 52, MIPSEL 48, x86 17 menit), jadi total sekitar 7 jam. Tahap 01, 02, 05, dan 06 masing-masing hanya beberapa detik.
 
 ## Melanjutkan proses yang terhenti
 

@@ -156,7 +156,7 @@ Seleksi SHAP: jumlah fitur terpilih dan kestabilannya antar fold (Jaccard rata-r
 | x86 | RF | 18, 19, 18 | 0,965 |
 | x86 | XGB | 18, 16, 17 | 0,759 |
 
-Perubahan akibat SHAP (konfigurasi `shap_*` dikurangi `full_*`, rata-rata 3 fold, tanpa resampling): selisih F1 Macro berkisar dari -0,0012 (ARM XGB) sampai +0,0002 (ARM RF), dan di enam konfigurasi lainnya antara -0,0001 dan -0,0006; jumlah fitur turun sekitar separuh (36 menjadi 15 sampai 17, atau 37 menjadi 17 sampai 18).
+Perubahan akibat SHAP (konfigurasi `shap_*` dikurangi `full_*`, rata-rata 3 fold, tanpa resampling): selisih F1 Macro berkisar dari -0,0012 (ARM XGB) sampai +0,0003 (ARM RF, rata-rata selisih per fold), dan di enam konfigurasi lainnya antara -0,0001 dan -0,0006; jumlah fitur turun sekitar separuh (36 menjadi 15 sampai 17, atau 37 menjadi 17 sampai 18).
 
 **Yang terbaca dari hasil.** Ini angka deskriptif dari 3 fold. Penilaian "efek jelas" menurut aturan yang ditetapkan di awal dihitung di tahap 05.
 - **ARM jauh lebih sulit** daripada arsitektur lain: F1 Macro terbaik sekitar 0,84, dibanding 0,97 sampai 0,98 di MIPS, MIPSEL, dan x86. Gap ini ada di semua konfigurasi, jadi bukan ulah satu model.

@@ -1,6 +1,6 @@
 # 06. Persiapan Sidang: Pertanyaan yang Mungkin Muncul
 
-Jawaban di bawah adalah kerangka. Setelah eksperimen dijalankan, isi bagian bertanda [angka] dengan hasil sebenarnya dari `output/tables/`.
+Angka di jawaban bagian hasil diambil dari `output/tables/` dan `script/LAPORAN_SCRIPT.md`. Validasi silang dipakai untuk membandingkan konfigurasi, dan test terkunci dipakai sebagai konfirmasi.
 
 ## Tentang perubahan dari proposal
 
@@ -37,7 +37,7 @@ SMOTE membuat sampel Benign sintetis (karena Benign minoritas) dengan interpolas
 Model full_none dilatih pada bagian latih, SHAP dihitung pada 500 baris asli per kelas dari bagian latih yang sama, fitur diurutkan berdasarkan rata-rata |SHAP|, lalu diambil fitur teratas sampai kumulatifnya 95%. Data validasi dan test tidak dipakai. Seleksi diulang di setiap fold, dan untuk model final dihitung dari seluruh data latih.
 
 **11. Kenapa accuracy bukan metrik utama?**
-Karena Mirai mayoritas. Model yang menebak "Mirai" untuk semua baris sudah mendapat accuracy sekitar 90% di ARM tanpa belajar apa pun. F1 Macro, Balanced Accuracy, dan MCC memberi bobot yang adil untuk kelas Benign. Accuracy, precision, dan recall tetap dilaporkan karena diminta di proposal.
+Karena Mirai mayoritas. Model yang menebak "Mirai" untuk semua baris sudah mendapat accuracy sekitar 87% di test ARM (porsi Mirai 0,874) tanpa belajar apa pun. F1 Macro, Balanced Accuracy, dan MCC memberi bobot yang adil untuk kelas Benign. Accuracy, precision, dan recall tetap dilaporkan karena diminta di proposal.
 
 **12. Kenapa FN dianggap paling penting?**
 FN adalah trafik Mirai yang lolos sebagai Benign. Dalam IDS, serangan yang lolos lebih berbahaya daripada alarm palsu, karena perangkat yang terinfeksi bisa dipakai untuk DDoS.
@@ -45,19 +45,19 @@ FN adalah trafik Mirai yang lolos sebagai Benign. Dalam IDS, serangan yang lolos
 ## Tentang hasil (isi setelah eksperimen)
 
 **13. Model mana yang lebih baik?**
-Jawab per arsitektur dan per metrik dari `tab4b_ringkasan_efek.csv` (efek RQ1). Contoh bentuk kalimat: "F1 Macro XGB lebih tinggi daripada RF secara jelas di [n] dari 4 arsitektur, dengan selisih rata-rata [angka]." Jika tidak ada efek jelas, katakan begitu. Ini konsisten dengan Zhang dkk. (2026), yang menemukan pilihan model hampir tidak berpengaruh di dataset ini.
+Jawab per arsitektur dan per metrik. Dengan semua fitur dan tanpa resampling, F1 Macro XGBoost lebih tinggi daripada Random Forest secara jelas di 4 dari 4 arsitektur (validasi silang; selisih ARM +0,0244, MIPS +0,0018, MIPSEL +0,0019, x86 +0,0026). Selisih itu besar hanya di ARM. Di tiga arsitektur lain sekitar 0,002, jadi dalam praktik kedua model hampir setara. XGBoost punya FP lebih rendah (rata-rata 596 lebih sedikit per fold) tetapi FN lebih tinggi (rata-rata 358 lebih banyak), jelas di 4 dari 4 arsitektur. Dengan SMOTE-ENN selisih F1 Macro nyaris hilang (paling besar 0,0010, arahnya tidak seragam). Hasil test searah (contoh MIPS: RF 0,9763, XGB 0,9778). Ini konsisten dengan Zhang dkk. (2026) yang menemukan pilihan model berpengaruh kecil pada dataset ini, meski angkanya tidak bisa dibandingkan langsung karena fitur dan protokolnya berbeda. Jangan menyimpulkan "XGBoost lebih baik" tanpa menyebut bahwa selisihnya kecil di tiga arsitektur dan FN-nya justru lebih tinggi.
 
 **14. Apakah SMOTE-ENN meningkatkan performa?**
-Jangan menjawab "ya" secara umum. Jawab per metrik dari `tab4b_ringkasan_efek.csv`. Pola yang perlu diwaspadai: SMOTE menambah sampel Benign sintetis, sehingga model bisa lebih jarang menyebut Mirai. Akibatnya FP turun tetapi FN naik. Kalau pola itu muncul, jelaskan sebagai trade-off, bukan peningkatan.
+Tidak, bukan secara umum. Di keempat arsitektur dan untuk kedua model, SMOTE-ENN menurunkan FP (RF: rata-rata 1.357 lebih sedikit per fold; XGB: 818) tetapi menaikkan FN (RF: +1.478; XGB: +1.210), dan total error naik. F1 Macro XGB naik di ARM (+0,0076) tetapi turun di MIPS (-0,0018), MIPSEL (-0,0024), dan x86 (-0,0046). Balanced Accuracy naik di 4 dari 4 arsitektur, tetapi itu karena kelas Benign kecil dan FP-nya turun, bukan karena lebih banyak Mirai terdeteksi. Di ARM pada tingkat hash, XGB dengan SMOTE-ENN melewatkan 272 dari 558 hash Mirai (tanpa resampling 134). Penjelasan yang masuk akal: SMOTE menambah Benign sintetis sampai jumlahnya sama dengan Mirai, sehingga model lebih jarang menyebut Mirai. Penjelasan ini cocok dengan pola FP turun dan FN naik, tetapi tidak diuji terpisah.
 
 **15. Apa manfaat seleksi SHAP?**
-Jumlah fitur turun dari [36/37] menjadi [angka], dengan perubahan F1 Macro [angka]. Jangan klaim SHAP lebih baik dari metode seleksi lain, karena V3 tidak membandingkannya. Jangan klaim inferensi lebih cepat, karena tidak diukur secara khusus.
+Jumlah fitur turun dari 36 menjadi 15 sampai 17 (ARM, MIPS, MIPSEL) dan dari 37 menjadi 17 sampai 19 (x86), kira-kira separuh. F1 Macro berubah sangat kecil. Tanpa resampling, RF turun jelas di 3 dari 4 arsitektur (-0,0003 sampai -0,0006), dan XGB jelas hanya di 1 dari 4 (-0,0001). Perubahan terbesar, -0,0012 (ARM XGB), tidak jelas menurut aturan. FN dan FP berubah kecil dengan arah tidak seragam. Jadi manfaatnya model dengan separuh fitur dan performa hampir sama, bukan peningkatan akurasi. Jangan klaim SHAP lebih baik daripada metode seleksi lain karena tidak dibandingkan, dan jangan klaim inferensi lebih cepat karena waktu inferensi hanya diukur satu kali dan tidak diuji khusus untuk efek seleksi fitur.
 
 **16. Kenapa ARM berbeda dari arsitektur lain?**
-Lihat `tab3_test.csv` dan `tab5_test_per_hash.csv`. Kemungkinan penjelasan yang didukung literatur: Zhang dkk. (2026) menemukan ARM paling sulit dalam skenario lintas arsitektur dan mengaitkannya dengan pergeseran domain pada data benign ARM, serta adanya sampel Mirai yang tidak aktif di sandbox. Sebut ini sebagai kemungkinan, bukan kesimpulan, kecuali ada analisis yang membuktikannya.
+Ada dua pengamatan. Pertama, F1 Macro test ARM hanya sekitar 0,82 sampai 0,84, sedangkan tiga arsitektur lain 0,97 sampai 0,98, di semua konfigurasi. Kedua, pada tingkat hash sekitar 20% sampai 24% hash Mirai ARM lolos tanpa resampling, sedangkan di MIPS dan MIPSEL tidak ada. Analisis tambahan (tahap 06) menunjukkan hash yang lolos adalah hash dengan sedikit flow: 64% hash Mirai ARM (356 dari 558) hanya punya 21 sampai 50 flow, sebesar hash Benign (median 26), dan 37% di antaranya lolos; hash Mirai dengan lebih dari 50 flow tidak pernah lolos (0 dari 200). Di MIPS dan MIPSEL hash Mirai hampir semuanya besar (median sekitar 340 flow). Ini sejalan dengan dugaan Zhang dkk. (2026) tentang sampel yang tidak aktif penuh di sandbox, tetapi dugaan itu belum diuji, dan analisisnya dibuat setelah melihat hasil test. Sebut sebagai penjelasan awal, bukan kesimpulan.
 
 **17. Fitur apa yang paling menentukan, dan apakah sama di semua arsitektur?**
-Dari `fig4_shap_top10.png` dan `tab7_jaccard_fitur.csv`. Kaitkan dengan perilaku Mirai: pemindaian Telnet, SYN flag, IAT, dan jumlah paket. Zhang dkk. (2026) juga melaporkan Telnet dan IAT sebagai fitur penting.
+Dari `fig4_shap_top10.png` dan `tab7_jaccard_fitur.csv`. TCP masuk lima fitur teratas di semua delapan kombinasi arsitektur dan model. Telnet dan syn_flag_number juga masuk lima teratas di tujuh kombinasi; pengecualiannya ARM RF, yang lebih bergantung pada Header_Length, Rate, dan IAT. Pola ini sesuai perilaku Mirai yang memindai Telnet lewat koneksi TCP dengan paket SYN, tetapi hubungan sebab tidak diuji. Zhang dkk. (2026) juga menyebut Telnet dan inter-arrival time sebagai fitur menonjol. Fitur terpilih yang sama di keempat arsitektur: 16 fitur untuk RF dan 11 untuk XGB. Jaccard antar arsitektur: RF 0,889 sampai 1,000; XGB 0,600 sampai 0,789. Antar fold: RF 0,886 sampai 1,000; XGB 0,736 sampai 0,794, jadi pemilihan fitur RF lebih stabil. Skala nilai SHAP RF dan XGB berbeda satuan, jadi hanya urutan fitur yang dibandingkan.
 
 ## Tentang validitas
 
@@ -71,4 +71,4 @@ Script 04 berhenti jika hasil test sudah ada. `audit/check_leakage.py` memeriksa
 Semua pengaturan ada di satu file (`config.py`) dan dikunci dengan tag git `design-locked` sebelum data asli dijalankan. Riwayat git memperlihatkan bahwa file itu tidak berubah setelah tag. Jika ada perubahan, perubahan itu tercatat di tabel deviasi beserta alasannya.
 
 **21. Apa keterbatasan utama?**
-Hanya fitur jaringan; tanpa tuning; 3 fold sehingga tanpa uji signifikansi; evaluasi di dalam arsitektur, jadi tidak ada klaim lintas arsitektur; famili selain Mirai dan "Unknown" tidak diuji; tidak ada pembanding metode seleksi fitur lain.
+Hanya fitur jaringan (PCAP). Tanpa tuning hyperparameter. Hanya 3 fold, sehingga aturan "efek jelas" bukan uji signifikansi dan selisih yang sangat kecil bisa tertandai jelas. Satu split test per arsitektur tanpa interval kepercayaan. Evaluasi di dalam arsitektur, tanpa klaim lintas arsitektur. Famili selain Mirai dan "Unknown" tidak diuji. Tidak ada pembanding metode seleksi fitur lain. Penyebab kesulitan ARM hanya dijelaskan secara deskriptif. Waktu latih dan inferensi hanya diukur satu kali.

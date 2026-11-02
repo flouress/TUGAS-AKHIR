@@ -55,7 +55,25 @@ Gunakan kalimat berpagar dan sebutkan tanggal penelusuran. Jangan memakai "perta
 
 **Yang harus diantisipasi:** Zhang dkk. menemukan pilihan model hampir tidak berpengaruh dalam distribusi yang sama. Kalau RQ1 V3 juga menunjukkan selisih kecil, itu **konsisten** dengan literatur dan tetap hasil yang sah. Kontribusi V3 terletak pada bukti per arsitektur dan efek terisolasi praproses, bukan pada "model mana yang menang".
 
-## 4. Daftar pustaka inti
+## 4. Posisi hasil V3 terhadap literatur dan gap
+
+Bagian ini ditulis setelah eksperimen selesai. Rujukan angka: `script/LAPORAN_SCRIPT.md`.
+
+| Gap | Apa yang ditunjukkan hasil V3 | Catatan kehati-hatian |
+|---|---|---|
+| G1 (dataset baru) | Perbandingan RF dan XGBoost pada Benign vs Mirai dari fitur PCAP dataset ini sudah dilakukan untuk empat arsitektur. | Berlaku sebatas penelusuran web per 2 November 2026; ulangi di Google Scholar, Scopus, Garuda. |
+| G2 (evaluasi bebas kebocoran) | Split per grup hash, test terkunci pada distribusi asli, metrik per hash. Hasil test searah dengan validasi silang (selisih F1 Macro XGB paling besar 0,005). | Tidak ada pembanding dengan split acak per baris, jadi besar inflasi akibat kebocoran tidak diukur di sini. Zhang dkk. (2026) menemukan kebocoran struktural tetapi dampak skor kecil pada dataset ini. |
+| G3 (resampling saat serangan mayoritas) | SMOTE-ENN menurunkan FP dan menaikkan FN di 4 dari 4 arsitektur untuk RF dan XGB, total error naik, F1 Macro hanya naik di ARM. Pada tingkat hash di ARM, XGB melewatkan 272 dari 558 hash Mirai (tanpa resampling 134). | Ini temuan untuk dataset ini; belum dibandingkan dengan teknik resampling lain. |
+| G4 (SHAP dan stabilitas fitur) | SHAP mengurangi sekitar separuh fitur dengan perubahan F1 Macro paling besar 0,0012. Fitur terpilih RF lebih stabil (Jaccard antar fold 0,886 sampai 1,000) daripada XGB (0,736 sampai 0,794). Fitur yang sama di keempat arsitektur: 16 (RF) dan 11 (XGB). | Tidak ada pembanding metode seleksi lain, jadi tidak ada klaim SHAP lebih baik. |
+| G5 (per arsitektur) | ARM berbeda jauh dari tiga arsitektur lain (F1 Macro sekitar 0,82 sampai 0,84 lawan 0,97 sampai 0,98). | Evaluasi di dalam arsitektur saja; tidak ada klaim lintas arsitektur. |
+
+**Yang sejalan dengan Zhang dkk. (2026):** pilihan model berpengaruh kecil di tiga arsitektur (selisih F1 Macro XGB dan RF sekitar 0,002; angka mereka 0,0004 pada fitur gabungan, jadi tidak bisa dibandingkan langsung). Hash dengan jejak jaringan sekecil trafik Benign sulit dideteksi, dan di ARM sebagian besar hash Mirai yang lolos adalah hash dengan 21 sampai 50 flow. Dugaan bahwa sampel itu tidak aktif penuh di sandbox belum diuji di V3.
+
+**Klaim yang tidak didukung hasil, jangan ditulis:** "XGBoost adalah model terbaik" (selisih kecil di tiga arsitektur, FN lebih tinggi); "SMOTE-ENN meningkatkan performa" (F1 Macro hanya naik di ARM, dengan FN naik); "SHAP meningkatkan akurasi"; "model bekerja di semua arsitektur" (ARM jauh lebih lemah).
+
+**Kalimat novelty di bagian 3 tetap bisa dipakai**, karena yang diklaim adalah perbandingan per arsitektur dengan efek terisolasi, bukan pemenang model. Tambahkan kalimat hasil yang jujur di abstrak: perbedaan RF dan XGBoost kecil, dan SMOTE-ENN menukar FP dengan FN.
+
+## 5. Daftar pustaka inti
 
 Sumber bertanda (✓) sudah diperiksa langsung pada sesi persiapan ini. Sumber lain adalah referensi baku yang dikenal luas atau berasal dari proposal awal; cocokkan DOI dan halamannya sebelum dipakai.
 

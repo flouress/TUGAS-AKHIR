@@ -70,7 +70,8 @@ V3/
 | Persiapan (struktur, script, dokumentasi) | selesai; pipeline lolos uji asap pada data sintetis |
 | 01 sampai 05 pada data asli | selesai, keempat arsitektur; test dibuka satu kali per arsitektur |
 | 06 analisis tambahan (hash Mirai yang lolos di ARM) | selesai, hanya dari prediksi tersimpan |
-| Penulisan Bab IV, artikel SINTA 3, dan jawaban sidang | belum; `docs/06` dan `docs/07` masih berisi tempat angka yang harus diisi |
+| Dokumentasi (`docs/05`, `docs/06`, `docs/07`) | terisi dengan hasil sebenarnya |
+| Penulisan Bab IV dan naskah artikel SINTA 3 | belum |
 
 Laporan eksekusi tiap script beserta hasilnya: [script/LAPORAN_SCRIPT.md](script/LAPORAN_SCRIPT.md).
 
