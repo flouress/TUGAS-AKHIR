@@ -14,6 +14,7 @@ Lingkungan: Python 3.13.7, scikit-learn 1.9.1, imbalanced-learn 0.14.2, xgboost 
 | 03 | `03_cv.py` | selesai, keempat arsitektur (exit 0) | 4 jam 21 menit (08:55 sampai 13:16) |
 | 04 | `04_final_test.py` | selesai, keempat arsitektur (exit 0), test dibuka satu kali per arsitektur | 2 jam 38 menit (13:34 sampai 16:12) |
 | 05 | `05_report.py` | selesai | beberapa detik |
+| 06 | `06_posthoc_hash.py` (tambahan) | selesai, hanya prediksi tersimpan | beberapa detik |
 
 ## File pendukung
 
@@ -250,6 +251,46 @@ Aturan "jelas" menghitung apakah |rata-rata selisih per fold| lebih besar daripa
 
 ---
 
+## Tahap 06 (tambahan, post-hoc): `06_posthoc_hash.py`
+
+**Fungsi.** Menjawab pertanyaan yang muncul setelah tahap 04: kenapa 20% sampai 24% hash Mirai di ARM lolos, padahal di MIPS dan MIPSEL hampir tidak ada? Ini analisis tambahan yang dibuat **setelah** melihat hasil test, jadi statusnya deskriptif dan tidak boleh dipakai untuk mengubah desain atau memilih model.
+
+**Alur.** Membaca hanya `output/<ARCH>/test/test_predictions.parquet` (prediksi yang sudah tersimpan). Tidak membaca file test dan tidak melatih apa pun. Per hash dihitung jumlah flow di test, rata-rata probabilitas Mirai, dan apakah hash Mirai itu lolos (rata-rata di bawah 0,5). Lalu hash Mirai dikelompokkan menurut jumlah flow. Keluaran: `tab8_hash_lolos_ringkasan.csv` dan `tab9_hash_mirai_lolos_per_jumlah_flow.csv`; log di `output/logs/06_posthoc_hash.log`.
+
+**Hasil.** Median jumlah flow per hash:
+
+| Arsitektur | Hash Mirai di test | Median flow hash Mirai yang terdeteksi (XGB) | Median flow hash Benign |
+|---|---|---|---|
+| ARM | 558 | 43,5 | 26 |
+| MIPS | 316 | 346 | 31 |
+| MIPSEL | 293 | 342 | 31 |
+| x86 | 327 | 167 | 32 |
+
+Di ARM, hash Mirai yang lolos (XGB tanpa resampling, 134 hash) punya median 25 flow, hampir sama dengan hash Benign (26 flow). Hash Mirai ARM menurut jumlah flow (XGB tanpa resampling):
+
+| Jumlah flow per hash | Hash Mirai | Lolos | Persen lolos |
+|---|---|---|---|
+| 11 sampai 20 | 2 | 2 | 100,0% |
+| 21 sampai 50 | 356 | 132 | 37,1% |
+| 51 sampai 100 | 34 | 0 | 0,0% |
+| lebih dari 100 | 166 | 0 | 0,0% |
+
+Di MIPS dan MIPSEL, hampir semua hash Mirai punya lebih dari 100 flow (276 dari 316 dan 254 dari 293), dan tidak ada yang lolos. Di x86, 215 dari 327 hash Mirai punya lebih dari 100 flow; hanya 2 hash lolos (satu dengan 1 sampai 5 flow, satu dengan 21 sampai 50).
+
+Hash yang lolos menyumbang sebagian besar FN per baris di ARM: 2.763 dari 3.898 baris FN pada RF (71%), 3.347 dari 4.852 pada XGB (69%), dan 7.144 dari 7.421 pada XGB dengan SMOTE-ENN (96%).
+
+**Yang terbaca.**
+- Di ARM, 64% hash Mirai (356 dari 558) punya 21 sampai 50 flow, ukuran yang sama dengan hash Benign. Hampir semua hash yang lolos ada di kelompok ini. Tidak ada satu pun hash Mirai dengan lebih dari 50 flow yang lolos (0 dari 200).
+- Di MIPS dan MIPSEL, hash Mirai hampir semuanya besar (median sekitar 340 flow), sehingga mudah dibedakan dari Benign (median 31).
+- SMOTE-ENN memperburuk keadaan di ARM terutama pada hash kecil: median flow hash yang lolos tetap sekitar 25 sampai 26, tetapi jumlah hash yang lolos naik dari 134 menjadi 272.
+
+**Batas penafsiran.**
+1. Ini korelasi pada data test, bukan bukti sebab. Hasil ini **sejalan** dengan dugaan bahwa sebagian sampel Mirai ARM menghasilkan jejak jaringan sekecil trafik Benign (misalnya karena tidak aktif penuh di sandbox, seperti yang disebut Zhang dkk., 2026), tetapi dugaan itu tidak diuji di sini. Data tidak memuat status eksekusi sampel.
+2. Jumlah flow per hash adalah sifat data hasil sandbox, bukan fitur yang dipakai model. Fitur model hanya statistik tiap flow.
+3. Analisis ini dibuat setelah melihat hasil test dan terbatas pada satu split. Perlakukan sebagai penjelasan awal untuk pembahasan, bukan temuan yang sudah teruji.
+
+---
+
 ## Ringkasan jawaban per pertanyaan penelitian
 
 Semua kalimat di bawah menyebut metrik, model, dan jumlah arsitektur dari empat, sesuai aturan klaim di `CLAUDE.md`. Angka berasal dari validasi silang (`tab4_efek_per_arsitektur.csv`); hasil test dipakai sebagai konfirmasi.
@@ -286,7 +327,7 @@ Semua kalimat di bawah menyebut metrik, model, dan jumlah arsitektur dari empat,
 1. **Hanya 3 fold.** Aturan "jelas" bukan uji signifikansi. Dengan simpangan baku dari 3 nilai, beberapa selisih yang sangat kecil (contoh 0,0001) bisa ditandai jelas. Baca selisih beserta besarnya, bukan hanya status jelas.
 2. **Satu pengukuran waktu.** Waktu latih, waktu inferensi, dan ukuran model berasal dari satu kali jalan, bukan ulangan.
 3. **Satu pengecualian waktu yang belum dijelaskan:** ARM shap_smoteenn_XGB selesai dalam 26 detik padahal SMOTE-ENN konfigurasi lain di ARM butuh 500 sampai 600 detik (juga terlihat di validasi silang, 29 detik rata-rata). Sebabnya belum diperiksa. Karena itu waktu resampling tidak dipakai sebagai klaim efisiensi.
-4. **Penyebab kesulitan ARM belum dianalisis.** Hanya diamati, tidak dijelaskan.
+4. **Penyebab kesulitan ARM hanya dijelaskan secara deskriptif** (tahap 06): hash Mirai yang lolos adalah hash dengan sedikit flow, sebesar hash Benign. Sebab pastinya (misalnya sampel tidak aktif di sandbox) belum diuji.
 5. **Satu split test per arsitektur.** Tidak ada interval kepercayaan untuk metrik test.
 6. **Tidak ada penyimpangan dari desain yang dikunci** (`design-locked`). `config.py` tidak diubah sejak tag, dan tabel deviasi di `docs/04_cara_menjalankan.md` tetap kosong.
 

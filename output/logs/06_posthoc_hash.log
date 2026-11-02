@@ -1,0 +1,39 @@
+  arch            config  hash_mirai  lolos  median_flow_lolos  median_flow_terdeteksi  median_flow_benign  flow_di_hash_lolos  fn_baris
+   ARM      full_none_RF         558    110               25.0                    39.0                26.0                2763      3898
+   ARM     full_none_XGB         558    134               25.0                    43.5                26.0                3347      4852
+   ARM full_smoteenn_XGB         558    272               26.0                   180.0                26.0                7144      7421
+  MIPS      full_none_RF         316      0                NaN                   346.0                31.0                   0      1004
+  MIPS     full_none_XGB         316      0                NaN                   346.0                31.0                   0      1090
+  MIPS full_smoteenn_XGB         316      4               46.5                   349.5                31.0                 187      1439
+MIPSEL      full_none_RF         293      0                NaN                   342.0                31.0                   0       825
+MIPSEL     full_none_XGB         293      0                NaN                   342.0                31.0                   0       883
+MIPSEL full_smoteenn_XGB         293      1               44.0                   343.5                31.0                  44      1167
+   x86      full_none_RF         327      2               16.5                   167.0                32.0                  33       784
+   x86     full_none_XGB         327      2               16.5                   167.0                32.0                  33       847
+   x86 full_smoteenn_XGB         327     14               37.5                   173.0                32.0                 495      1334
+
+  arch    bin  hash_mirai  lolos  persen_lolos
+   ARM    1-5           0      0           NaN
+   ARM   6-10           0      0           NaN
+   ARM  11-20           2      2         100.0
+   ARM  21-50         356    132          37.1
+   ARM 51-100          34      0           0.0
+   ARM   >100         166      0           0.0
+  MIPS    1-5           0      0           NaN
+  MIPS   6-10           0      0           NaN
+  MIPS  11-20           0      0           NaN
+  MIPS  21-50           7      0           0.0
+  MIPS 51-100          33      0           0.0
+  MIPS   >100         276      0           0.0
+MIPSEL    1-5           0      0           NaN
+MIPSEL   6-10           0      0           NaN
+MIPSEL  11-20           0      0           NaN
+MIPSEL  21-50           6      0           0.0
+MIPSEL 51-100          33      0           0.0
+MIPSEL   >100         254      0           0.0
+   x86    1-5           1      1         100.0
+   x86   6-10           0      0           NaN
+   x86  11-20           0      0           NaN
+   x86  21-50          57      1           1.8
+   x86 51-100          54      0           0.0
+   x86   >100         215      0           0.0
