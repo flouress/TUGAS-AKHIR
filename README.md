@@ -68,6 +68,10 @@ V3/
 | Tahap | Status |
 |---|---|
 | Persiapan (struktur, script, dokumentasi) | selesai; pipeline lolos uji asap pada data sintetis |
-| 01 sampai 05 pada data asli | belum dijalankan (sesi berikutnya) |
+| 01 sampai 05 pada data asli | selesai, keempat arsitektur; test dibuka satu kali per arsitektur |
+| 06 analisis tambahan (hash Mirai yang lolos di ARM) | selesai, hanya dari prediksi tersimpan |
+| Penulisan Bab IV, artikel SINTA 3, dan jawaban sidang | belum; `docs/06` dan `docs/07` masih berisi tempat angka yang harus diisi |
+
+Laporan eksekusi tiap script beserta hasilnya: [script/LAPORAN_SCRIPT.md](script/LAPORAN_SCRIPT.md).
 
 Lingkungan: Python 3.13.7, scikit-learn 1.9.1, imbalanced-learn 0.14.2, xgboost 3.4.1, shap 0.52.0, pandas 3.0.6 (lengkap di `requirements.txt`). Seed tunggal `SEED = 42`.
