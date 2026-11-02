@@ -1,6 +1,16 @@
 # 05. Penelitian Terkait, Research Gap, dan Novelty
 
-Tanggal penelusuran: **2 November 2026**. Penelusuran dilakukan lewat mesin pencari web (halaman dataset resmi, ScienceDirect, Research Square, GitHub, dan beberapa jurnal) dengan kata kunci seperti "CIC-YNU-IoTMal 2026", "Random Forest XGBoost Mirai IoT", "SMOTE-ENN intrusion detection", dan "SHAP IoT malware architecture". Ini **bukan** tinjauan literatur sistematis. Sebelum artikel dikirim, ulangi pencarian di Google Scholar, Scopus, Garuda, dan SINTA, lalu perbarui tanggal di atas.
+Tanggal penelusuran: **2 November 2026**. Cakupan yang benar-benar dilakukan:
+
+| Sumber | Status |
+|---|---|
+| Web search (halaman dataset, ScienceDirect, Research Square, GitHub, jurnal) | dilakukan |
+| OpenAlex (indeks ilmiah terbuka via API; lima kueri, 8 hasil teratas per kueri) | dilakukan |
+| Crossref (pencocokan DOI semua referensi) | dilakukan |
+| Garuda | hanya sebagian: pencarian "CIC-YNU-IoTMal" menghasilkan dokumen tidak relevan, dua pencarian lain gagal karena koneksi terputus |
+| Google Scholar dan Scopus | **belum**; keduanya butuh browser dengan captcha atau login, jadi harus dilakukan sendiri |
+
+Ini bukan tinjauan literatur sistematis. Sebelum artikel dikirim, ulangi pencarian di Google Scholar, Scopus, dan Garuda dengan kata kunci: "CIC-YNU-IoTMal", "IoTMal 2026", "Mirai Random Forest XGBoost", "SMOTE-ENN IoT", "SHAP seleksi fitur malware IoT", lalu perbarui tanggal di atas.
 
 ## 1. Penelitian yang paling dekat
 
@@ -19,6 +29,18 @@ Memperkenalkan CIC-YNU-IoTMal sebagai dataset multilapis (PCAP, SAR, STRACE) unt
 
 **Perbedaan dengan V3:** Zhang dkk. tidak membandingkan RF dan XGBoost per arsitektur dengan efek terisolasi dari resampling dan seleksi fitur. Mereka juga tidak menguji SMOTE-ENN atau seleksi fitur SHAP pada fitur PCAP. V3 mengikuti rekomendasi mereka (split per hash, metrik per hash, "Unknown" dikeluarkan).
 
+### Penelitian lain pada dataset ini (ditemukan lewat OpenAlex, 2 November 2026)
+
+Selain Dadkhah dkk. dan Zhang dkk., penelusuran menemukan tiga makalah 2026 yang memakai dataset ini. Abstrak ketiganya dibaca; teks lengkap belum.
+
+| Makalah | Tugas dan metode | Beda dengan V3 |
+|---|---|---|
+| Aldabbagh (2026). An adaptive sample-weighting framework for imbalanced IoT malware family classification. *SISTEMASI*. doi:10.32520/stmsi.v15i9.6932 | Subset ARM (737.651 baris), klasifikasi **famili** delapan kelas, XGBoost dengan pembobotan sampel tanpa membuat atau membuang sampel; membandingkan 36 fitur dan 22 fitur. Balanced accuracy 23,37% menjadi 41,43%. | Tugasnya multikelas famili, bukan Benign vs Mirai; hanya XGBoost dan hanya ARM; tidak memakai SMOTE-ENN atau SHAP. Jumlah fitur penuhnya (36) sama dengan jumlah fitur ARM di V3 setelah fitur konstan dibuang. Protokol split tidak diperiksa dari abstrak. |
+| Reddy & Kuda (2026). ST-HAE detects spatio-temporal anomalies in heterogeneous IoT networks under realistic class imbalance. *Discover Networks*. doi:10.1007/s44354-026-00046-x | Detektor anomali tanpa pengawasan (autoencoder CNN-BiLSTM) yang dilatih hanya pada trafik Benign; dataset CIC-IoT 2023 dan IoTMal-2026 (rasio serangan terhadap benign 9,6 kali); akurasi 95,85% pada IoTMal-2026; analisis fitur dengan SHAP dan LIME. | Pendekatan tanpa pengawasan, bukan RF dan XGBoost; tidak per arsitektur; tidak ada SMOTE-ENN. Menariknya, rasio 9,6 kali mendukung pengamatan bahwa serangan adalah kelas mayoritas di dataset ini. |
+| Arcenas dkk. (2026). Comparative behavioral profiling of ARM based IoT malware families. *SAR Journal*. doi:10.18421/sar93-04 | Profil statistik deskriptif famili malware ARM dari data SAR (aktivitas sistem). | Memakai modalitas SAR, bukan PCAP; deskriptif, tanpa model klasifikasi. |
+
+**Dampak ke kebaruan.** Kalimat novelty di bagian 3 tetap benar menurut penelusuran ini, karena tidak satu pun dari makalah di atas membandingkan RF dan XGBoost per arsitektur dengan efek terisolasi SMOTE-ENN dan SHAP pada fitur PCAP. Tetapi jumlah makalah pada dataset ini bertambah cepat, jadi penelusuran harus diulang tepat sebelum pengiriman, dan ketiga makalah itu perlu dikutip sebagai penelitian terkait.
+
 ### Repositori publik
 Beberapa repositori GitHub sudah memakai dataset ini, misalnya untuk jaringan saraf ringan lintas arsitektur dengan split per hash (aragakerubo/iotmal-2026-research) dan transfer antar famili (wisam-makki-salim/cic-ynu-family-transfer). Repositori bukan publikasi ilmiah, tetapi menunjukkan bahwa dataset ini mulai dipakai dan bahwa split per hash sudah menjadi praktik.
 
@@ -32,7 +54,7 @@ Penelusuran menemukan studi yang memakai SMOTE atau SMOTE-ENN bersama RF/XGBoost
 
 | No | Gap | Bukti dari penelusuran | Cara V3 mengisinya |
 |---|---|---|---|
-| G1 | **Dataset sangat baru.** CIC-YNU-IoTMal 2026 baru terbit tahun 2026; publikasi yang memakainya baru makalah dataset dan satu preprint audit protokol. | Dadkhah dkk. (2026); Zhang dkk. (2026); hasil pencarian per 2 November 2026 | Perbandingan RF vs XGBoost pada subset Benign vs Mirai dari dataset ini. |
+| G1 | **Dataset sangat baru.** CIC-YNU-IoTMal 2026 baru terbit tahun 2026; publikasi yang memakainya baru makalah dataset, satu preprint audit protokol, dan beberapa makalah dengan tugas atau metode berbeda (lihat bagian 1). | Dadkhah dkk. (2026); Zhang dkk. (2026); Aldabbagh (2026); Reddy & Kuda (2026); pencarian OpenAlex per 2 November 2026 | Perbandingan RF vs XGBoost pada subset Benign vs Mirai dari dataset ini. |
 | G2 | **Evaluasi RF vs XGBoost di IoT rawan bocor.** Banyak perbandingan memakai split acak per baris dan test yang diseimbangkan, dengan akurasi mendekati sempurna. | Zhang dkk. (2026): split per baris membuat 100% test berbagi hash dengan data latih | Split per grup hash, 3 fold CV per grup, test terkunci pada distribusi asli, metrik per hash. |
 | G3 | **Resampling saat serangan menjadi mayoritas.** Literatur IDS umumnya menganggap serangan minoritas. Di data ini Mirai mayoritas (sekitar 9 : 1 di ARM), jadi SMOTE menambah Benign sintetis. Efeknya pada FN (Mirai lolos) dan FP belum dilaporkan terpisah. | Tidak ditemukan studi yang melaporkan efek terisolasi SMOTE-ENN per metrik dengan test asli | Desain 2 x 2 x 2: efek SMOTE-ENN diukur sebagai selisih berpasangan per fold, per metrik (RQ2). |
 | G4 | **SHAP umumnya dipakai untuk menjelaskan, bukan memilih fitur di dalam fold**, dan stabilitas fitur terpilih antar arsitektur CPU belum dilaporkan. | Tidak ditemukan studi tentang stabilitas fitur SHAP antar arsitektur pada data jaringan malware IoT | Seleksi SHAP di dalam tiap fold dari data latih; Jaccard antar fold dan antar arsitektur (RQ3, RQ4). |
@@ -75,22 +97,31 @@ Bagian ini ditulis setelah eksperimen selesai. Rujukan angka: `script/LAPORAN_SC
 
 ## 5. Daftar pustaka inti
 
-Sumber bertanda (✓) sudah diperiksa langsung pada sesi persiapan ini. Sumber lain adalah referensi baku yang dikenal luas atau berasal dari proposal awal; cocokkan DOI dan halamannya sebelum dipakai.
+Status verifikasi (2 November 2026): (✓) berarti judul, penulis, tahun, dan nama terbitan sudah dicocokkan dengan Crossref lewat DOI, atau dengan arXiv atau halaman penerbit untuk yang tanpa DOI. Yang belum terverifikasi ditandai di nomor 11 (nomor halaman) dan nomor 15.
 
-1. (✓) Dadkhah, S., Okey, O. D., Maret, S. A., Lo, Y.-W., Firouzi, A., Kuki, R., Sasaki, T., Yoshioka, K., Ban, T., Ozawa, S., & Ghorbani, A. A. (2026). CIC-YNU-IoTMal: A comprehensive multilayer dataset for static and dynamic analysis of IoT malware behavior. *Information Systems*, 102722. https://www.sciencedirect.com/science/article/pii/S0306437926000360
+1. (✓) Dadkhah, S., Okey, O. D., Maret, S. A., Lo, Y.-W., Firouzi, A., Kuki, R., Sasaki, T., Yoshioka, K., Ban, T., Ozawa, S., & Ghorbani, A. A. (2026). CIC-YNU-IoTMal: A comprehensive multilayer dataset for static and dynamic analysis of IoT malware behavior. *Information Systems*, 102722. https://doi.org/10.1016/j.is.2026.102722
 2. (✓) Zhang, X., Xing, Y., Guo, Z., & Li, J. (2026). Evaluation pitfalls and multimodal baselines for the CIC-YNU-IoTMal2026 IoT malware dataset [Preprint]. Research Square. https://doi.org/10.21203/rs.3.rs-10427932/v1
 3. (✓) Canadian Institute for Cybersecurity. (2026). CIC-YNU-IoTMal Dataset 2026. https://www.unb.ca/cic/datasets/ynu-iot-2026.html
-4. Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5-32.
-5. Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. *Proceedings of the 22nd ACM SIGKDD*, 785-794.
-6. Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. *Journal of Artificial Intelligence Research*, 16, 321-357.
-7. Wilson, D. L. (1972). Asymptotic properties of nearest neighbor rules using edited data. *IEEE Transactions on Systems, Man, and Cybernetics*, 2(3), 408-421.
-8. Batista, G. E., Prati, R. C., & Monard, M. C. (2004). A study of the behavior of several methods for balancing machine learning training data. *ACM SIGKDD Explorations Newsletter*, 6(1), 20-29.
-9. Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems 30*.
-10. Lundberg, S. M., Erion, G., Chen, H., dkk. (2020). From local explanations to global understanding with explainable AI for trees. *Nature Machine Intelligence*, 2, 56-67.
-11. Antonakakis, M., April, T., Bailey, M., dkk. (2017). Understanding the Mirai botnet. *26th USENIX Security Symposium*, 1093-1110.
-12. Arp, D., Quiring, E., Pendlebury, F., dkk. (2022). Dos and don'ts of machine learning in computer security. *31st USENIX Security Symposium*.
-13. Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 4(9), 100804.
-14. Chicco, D., & Jurman, G. (2020). The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation. *BMC Genomics*, 21, 6.
-15. Dari proposal awal (DOI tercantum di proposal): Churcher dkk. (2021), Hossain & Islam (2023), Khanday dkk. (2023), Onyebueke dkk. (2023), Altulaihan dkk. (2024), Gelgi dkk. (2024), Lu dkk. (2024).
+4. (✓) Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5-32. https://doi.org/10.1023/A:1010933404324
+5. (✓) Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. *Proceedings of the 22nd ACM SIGKDD*, 785-794. https://doi.org/10.1145/2939672.2939785
+6. (✓) Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. *Journal of Artificial Intelligence Research*, 16, 321-357. https://doi.org/10.1613/jair.953
+7. (✓) Wilson, D. L. (1972). Asymptotic properties of nearest neighbor rules using edited data. *IEEE Transactions on Systems, Man, and Cybernetics*, 2(3), 408-421. https://doi.org/10.1109/TSMC.1972.4309137
+8. (✓) Batista, G. E., Prati, R. C., & Monard, M. C. (2004). A study of the behavior of several methods for balancing machine learning training data. *ACM SIGKDD Explorations Newsletter*, 6(1), 20-29. https://doi.org/10.1145/1007730.1007735
+9. (✓) Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems 30*. arXiv:1705.07874 (tanpa DOI)
+10. (✓) Lundberg, S. M., Erion, G., Chen, H., dkk. (2020). From local explanations to global understanding with explainable AI for trees. *Nature Machine Intelligence*, 2, 56-67. https://doi.org/10.1038/s42256-019-0138-9
+11. (✓ judul dan konferensi, halaman USENIX) Antonakakis, M., April, T., Bailey, M., dkk. (2017). Understanding the Mirai botnet. *26th USENIX Security Symposium*, 1093-1110. Tanpa DOI; nomor halaman belum dicocokkan.
+12. (✓) Arp, D., Quiring, E., Pendlebury, F., dkk. (2022). Dos and don'ts of machine learning in computer security. *31st USENIX Security Symposium*. arXiv:2010.09470 (tanpa DOI)
+13. (✓) Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 4(9), 100804. https://doi.org/10.1016/j.patter.2023.100804
+14. (✓) Chicco, D., & Jurman, G. (2020). The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation. *BMC Genomics*, 21, 6. https://doi.org/10.1186/s12864-019-6413-7
+15. Dari proposal awal:
+    - (✓) Churcher, A., Ullah, R., Ahmad, J., dkk. (2021). An experimental analysis of attack classification using machine learning in IoT networks. *Sensors*. https://doi.org/10.3390/s21020446
+    - (✓) Hossain, M. A., & Islam, M. S. (2023). A novel hybrid feature selection and ensemble-based machine learning approach for botnet detection. *Scientific Reports*. https://doi.org/10.1038/s41598-023-48230-1
+    - (✓) Khanday, S. A., Fatima, H., Rakesh, N. (2023). Implementation of intrusion detection model for DDoS attacks in lightweight IoT networks. *Expert Systems with Applications*. https://doi.org/10.1016/j.eswa.2022.119330
+    - (✓) Altulaihan, E., Almaiah, M. A., Aljughaiman, A. (2024). Anomaly detection IDS for detecting DoS attacks in IoT networks based on machine learning algorithms. *Sensors*. https://doi.org/10.3390/s24020713
+    - (✓) Gelgi, M., Guan, Y., Arunachala, S., dkk. (2024). Systematic literature review of IoT botnet DDoS attacks and evaluation of detection techniques. *Sensors*. https://doi.org/10.3390/s24113571
+    - (✓) Lu, Y., Cao, Y., Wang, S., dkk. (2024). Research on intrusion detection based on an enhanced random forest algorithm. *Applied Sciences*. https://doi.org/10.3390/app14020714
+    - **BELUM TERVERIFIKASI:** Onyebueke dkk. (2023), *Network intrusion detection system using XGBoost and Random Forest algorithms*. Tidak ditemukan di Crossref dan halaman jurnal (jofmath.com) menolak akses otomatis (403). Buka tautan dari proposal secara manual, atau ganti dengan sumber lain yang bisa diverifikasi.
+    - **DOI SALAH DI PROPOSAL:** "Vanin dkk. (2022)" di proposal memakai DOI 10.3389/frai.2024.1397480, tetapi DOI itu milik Sahu & Mazumdar (2024), "Exploring security threats and solutions techniques for Internet of Things (IoT): from vulnerabilities to vigilance", *Frontiers in Artificial Intelligence*. Periksa entri ini di proposal dan di daftar pustaka skripsi sebelum dipakai.
+16. (✓ dari OpenAlex, hanya abstrak dibaca) Aldabbagh (2026), SISTEMASI, https://doi.org/10.32520/stmsi.v15i9.6932; Reddy & Kuda (2026), *Discover Networks*, https://doi.org/10.1007/s44354-026-00046-x; Arcenas dkk. (2026), *SAR Journal*, https://doi.org/10.18421/sar93-04. Baca teks lengkap sebelum mengutip angka dari makalah ini.
 
 Untuk SINTA 3, targetkan sekitar 20 sampai 30 referensi, mayoritas artikel jurnal atau prosiding 5 tahun terakhir. Cek aturan pasti di pedoman jurnal tujuan, karena tiap jurnal berbeda.
