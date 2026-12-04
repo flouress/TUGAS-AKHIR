@@ -81,7 +81,6 @@ V3/
 â”‚   â””â”€â”€ 09_analisis_revisi.py      ukuran grup, grup dominan, flow per hash, rentang fold, RF vs XGB berpasangan
 â”œâ”€â”€ audit/check_leakage.py         cek akses test dan overlap hash
 â”œâ”€â”€ output/<ARCH>/cv/, output/<ARCH>/test/, output/tables/, output/figures/, output/reports/, output/robustness/
-â””â”€â”€ docs/                          penjelasan untuk skripsi, artikel, dan sidang
 ```
 
 ## Status
