@@ -1,0 +1,5 @@
+arch,grup_dominan,hash,baris,vektor_unik,baris_per_vektor_unik,median_flow_per_hash,hash_terbesar_persen_baris,mirai_nondominan_median_flow_per_hash,mirai_nondominan_baris_per_vektor_unik
+ARM,2,12,148241,140284,1.06,3085.0,27.8,31.0,1.0
+MIPS,3,34,58440,51842,1.13,774.0,26.0,345.5,1.0
+MIPSEL,4,50,67240,60521,1.11,778.0,22.9,338.0,1.0
+x86,4,23,19287,19246,1.0,923.0,8.2,166.5,1.0

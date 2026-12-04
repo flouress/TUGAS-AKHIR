@@ -24,7 +24,7 @@ generalisasi lintas arsitektur.
 - Jangan klaim percepatan inferensi. Waktu latih hanya dilaporkan deskriptif.
 - Efek dianggap jelas hanya jika |rata-rata selisih per fold| > std selisih per fold, dan disebut per metrik, per
   model, dan berapa arsitektur dari 4 (lihat `output/tables/tab4b_ringkasan_efek.csv`).
-- Novelty memakai kalimat berpagar dengan tanggal penelusuran (lihat `docs/05_research_gap_dan_novelty.md`).
+- Novelty dinyatakan sebagai rancangan evaluasi, bukan "belum ada studi" atau "pertama". Di naskah jangan menulis tanggal penelusuran, nama basis data yang belum dipakai, atau tanggal menjalankan skrip audit. Batas penelusuran cukup satu kalimat di Keterbatasan (tinjauan tidak sistematis, mungkin ada karya yang belum tercakup). Tanggal penelusuran hanya dicatat di `docs/05_research_gap_dan_novelty.md`.
 - Hasil negatif atau netral tetap dilaporkan.
 
 ## Cara kerja

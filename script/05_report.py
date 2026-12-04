@@ -15,7 +15,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay
+from matplotlib.ticker import FuncFormatter
+from sklearn.metrics import ConfusionMatrixDisplay, roc_auc_score, roc_curve
 
 from config import ARCHS, OUT, split_path
 from utils import check_env
@@ -103,6 +104,11 @@ def table_shap():
     pd.DataFrame(jac).to_csv(TAB / "tab7_jaccard_fitur.csv", index=False)
 
 
+def koma(axis):
+    """Pemisah desimal koma pada sumbu (format Indonesia)."""
+    axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
+
+
 def figures(te):
     order = [f"{fs}_{rs}_{m}" for m in ("RF", "XGB") for fs in ("full", "shap") for rs in ("none", "smoteenn")]
     def label(cfg):                                   # "shap_smoteenn_RF" -> "RF + SHAP + SE"
@@ -120,6 +126,9 @@ def figures(te):
             ax.bar(x + i * w, [t.loc[(a, cfg), metric] for a in ARCHS], w, label=labels[i])
         ax.set_xticks(x + 0.4 - w / 2, ARCHS)
         ax.set_title(title)
+        koma(ax.yaxis)
+    axes[0].set_ylim(0.80, 1.0)          # sumbu F1 Macro dimulai dari 0,80 agar selisih terlihat
+    axes[0].set_title("F1 Macro (sumbu mulai 0,80)")
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=8, fontsize=8)
     fig.suptitle("Hasil test terkunci per arsitektur (SE = SMOTE-ENN)")
     fig.tight_layout(rect=(0, 0.08, 1, 1))
@@ -133,6 +142,10 @@ def figures(te):
             p = pred[(pred.arch == a) & (pred.config == f"full_none_{m}")]
             ConfusionMatrixDisplay.from_predictions(p.y_true, p.y_pred, display_labels=["Benign", "Mirai"],
                                                     ax=axes[i, j], colorbar=False, values_format=",")
+            axes[i, j].set_xlabel("Prediksi")
+            axes[i, j].set_ylabel("Aktual")
+            for t in axes[i, j].texts:
+                t.set_text(t.get_text().replace(",", "."))
             axes[i, j].set_title(f"{a}, {m}")
     fig.suptitle("Confusion matrix test (semua fitur, tanpa resampling)")
     fig.tight_layout()
@@ -143,8 +156,15 @@ def figures(te):
     for j, a in enumerate(ARCHS):
         for m in ("RF", "XGB"):
             p = pred[(pred.arch == a) & (pred.config == f"full_none_{m}")]
-            RocCurveDisplay.from_predictions(p.y_true, p.proba, name=m, ax=axes[j])
+            fpr, tpr, _ = roc_curve(p.y_true, p.proba)
+            auc = f"{roc_auc_score(p.y_true, p.proba):.4f}".replace(".", ",")
+            axes[j].plot(fpr, tpr, label=f"{m} (AUC = {auc})")
         axes[j].set_title(a)
+        axes[j].set_xlabel("Laju false positive")
+        axes[j].set_ylabel("Laju true positive")
+        axes[j].legend(loc="lower right")
+        koma(axes[j].xaxis)
+        koma(axes[j].yaxis)
     fig.tight_layout()
     fig.savefig(FIG / "fig3_roc_test.png", dpi=200)
     plt.close(fig)
@@ -157,6 +177,7 @@ def figures(te):
             axes[i, j].barh(r.index, r.values)
             axes[i, j].set_title(f"{a}, {m}: 10 fitur teratas")
             axes[i, j].set_xlabel("rata-rata |SHAP|")
+            koma(axes[i, j].xaxis)
     fig.tight_layout()
     fig.savefig(FIG / "fig4_shap_top10.png", dpi=200)
     plt.close(fig)

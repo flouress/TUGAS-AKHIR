@@ -1,0 +1,9 @@
+arch,kelas,grup,satu_hash,dua_hash,tiga_sampai_lima_hash,lebih_dari_lima_hash,hash_terbanyak
+ARM,Benign,1954,1929,24,1,0,3
+ARM,Mirai,2760,2738,19,1,2,7
+MIPS,Benign,2613,2610,2,1,0,3
+MIPS,Mirai,1509,1440,61,6,2,24
+MIPSEL,Benign,2509,2507,2,0,0,2
+MIPSEL,Mirai,1434,1388,34,10,2,35
+x86,Benign,2570,2570,0,0,0,1
+x86,Mirai,1578,1523,44,8,3,6

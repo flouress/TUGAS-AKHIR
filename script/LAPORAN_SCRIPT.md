@@ -156,13 +156,13 @@ Seleksi SHAP: jumlah fitur terpilih dan kestabilannya antar fold (Jaccard rata-r
 | x86 | RF | 18, 19, 18 | 0,965 |
 | x86 | XGB | 18, 16, 17 | 0,759 |
 
-Perubahan akibat SHAP (konfigurasi `shap_*` dikurangi `full_*`, rata-rata 3 fold, tanpa resampling): selisih F1 Macro berkisar dari -0,0012 (ARM XGB) sampai +0,0003 (ARM RF, rata-rata selisih per fold), dan di enam konfigurasi lainnya antara -0,0001 dan -0,0006; jumlah fitur turun sekitar separuh (36 menjadi 15 sampai 17, atau 37 menjadi 17 sampai 18).
+Perubahan akibat SHAP (konfigurasi `shap_*` dikurangi `full_*`, rata-rata 3 fold, tanpa resampling): selisih F1 Macro berkisar dari -0,0012 (ARM XGB) sampai +0,0003 (ARM RF, rata-rata selisih per fold), dan di enam konfigurasi lainnya antara -0,0001 dan -0,0006; jumlah fitur turun sekitar separuh (36 menjadi 15 sampai 17, atau 37 menjadi 17 sampai 18; ini angka per fold, model final 15 sampai 17 dan 17 sampai 19 di x86). Dengan SMOTE-ENN selisih terbesar adalah ARM XGB -0,0014 (jelas menurut aturan).
 
 **Yang terbaca dari hasil.** Ini angka deskriptif dari 3 fold. Penilaian "efek jelas" menurut aturan yang ditetapkan di awal dihitung di tahap 05.
 - **ARM jauh lebih sulit** daripada arsitektur lain: F1 Macro terbaik sekitar 0,84, dibanding 0,97 sampai 0,98 di MIPS, MIPSEL, dan x86. Gap ini ada di semua konfigurasi, jadi bukan ulah satu model.
-- **SMOTE-ENN menukar FP dengan FN.** Di semua arsitektur dan kedua model, FP turun tajam (contoh ARM XGB dari 2.532 ke 58) sedangkan FN naik (ARM XGB dari 6.412 ke 9.739; MIPS RF dari 1.179 ke 1.684). Balanced Accuracy naik, F1 Macro naik di ARM, tetapi di MIPS, MIPSEL, dan x86 F1 Macro tidak naik (selisih sekitar -0,0003 sampai -0,0046). Total error (FP + FN) justru naik di semua arsitektur dan kedua model (contoh MIPS RF: 1.713 menjadi 1.767; ARM XGB: 8.944 menjadi 9.797). Jadi SMOTE-ENN tidak boleh disebut meningkatkan performa secara umum.
+- **SMOTE-ENN menukar FP dengan FN.** Di semua arsitektur dan kedua model, FP turun tajam (contoh ARM XGB dari 2.532 ke 58) sedangkan FN naik (ARM XGB dari 6.412 ke 9.739; MIPS RF dari 1.179 ke 1.684). Balanced Accuracy naik, F1 Macro naik di ARM, tetapi di MIPS, MIPSEL, dan x86 F1 Macro tidak naik (selisih sekitar -0,0003 sampai -0,0046). Total error (FP + FN) di validasi silang justru naik di semua arsitektur dan kedua model (contoh MIPS RF: 1.713 menjadi 1.767; ARM XGB: 8.944 menjadi 9.797). Jadi SMOTE-ENN tidak boleh disebut meningkatkan performa secara umum.
 - **XGB dan RF dekat.** Tanpa resampling, XGB lebih tinggi daripada RF di F1 Macro pada keempat arsitektur, dengan selisih 0,0018 sampai 0,0243 (terbesar di ARM). Dengan SMOTE-ENN selisihnya hampir hilang (paling besar 0,0010, dan arahnya tidak seragam: XGB sedikit lebih tinggi di MIPS dan MIPSEL, sedikit lebih rendah di ARM dan x86).
-- **SHAP memangkas sekitar separuh fitur tanpa mengubah metrik secara berarti.** Selisih F1 Macro paling besar hanya 0,0012. Ini sejalan dengan sebutan "reduksi fitur", bukan "peningkatan akurasi".
+- **SHAP memangkas sekitar separuh fitur tanpa mengubah metrik secara berarti.** Selisih F1 Macro CV paling besar hanya 0,0012 tanpa resampling dan 0,0014 dengan SMOTE-ENN (ARM XGB, jelas menurut aturan). Ini sejalan dengan sebutan "reduksi fitur", bukan "peningkatan akurasi".
 - **Pilihan fitur SHAP lebih stabil untuk RF** (Jaccard 0,89 sampai 1,00) **daripada XGB** (0,74 sampai 0,79).
 - **Tidak ada tanda kebocoran atau bug.** Tidak ada konfigurasi yang bernilai sempurna atau mendekati 0,5, simpangan baku F1 antar fold kecil (maksimal 0,0024), dan hasilnya konsisten di keempat arsitektur.
 
@@ -214,14 +214,14 @@ Metrik per hash (satu hash dianggap Mirai jika rata-rata probabilitas semua flow
 | MIPSEL | 293 | 0 | 0 | 1 |
 | x86 | 327 | 2 | 2 | 14 |
 
-Di semua konfigurasi tanpa resampling, FP per hash sama dengan nol di MIPS, MIPSEL, dan x86; di ARM FP per hash hanya 5 (RF) atau 1 (XGB).
+Di semua konfigurasi tanpa resampling, FP per hash sama dengan nol di MIPS, MIPSEL, dan x86; di ARM FP per hash hanya 5 (RF) atau 1 (XGB) dengan semua fitur, dan 7 (RF) atau 0 (XGB) dengan fitur SHAP.
 
 Efisiensi (satu kali pengukuran, hanya deskriptif): waktu latih tanpa resampling 1 sampai 12 detik. Dengan SMOTE-ENN: ARM sekitar 510 sampai 620 detik (satu pengecualian, ARM shap_smoteenn_XGB, 26 detik yang belum dijelaskan), MIPS 640 sampai 800 detik, MIPSEL 580 sampai 720 detik, x86 180 sampai 230 detik. Untuk konfigurasi semua fitur, waktu inferensi RF 3,4 sampai 7,0 ms per 1.000 baris dan XGB 0,55 sampai 0,77 ms per 1.000 baris; ukuran file model RF 3,8 sampai 49,8 MB (model RF setelah SMOTE-ENN jauh lebih kecil, sebabnya belum diperiksa) dan XGB sekitar 0,1 MB.
 
 **Yang terbaca dari hasil.**
 - **Hasil test konsisten dengan validasi silang.** Contoh F1 Macro XGB semua fitur, CV lawan test: ARM 0,8341 dan 0,8388; MIPS 0,9800 dan 0,9778; MIPSEL 0,9812 dan 0,9806; x86 0,9774 dan 0,9782. Selisih terbesar 0,0047. Tidak ada tanda pemilihan konfigurasi yang terlalu pas ke validasi.
-- **ARM tetap yang terburuk di test**, bukan kebetulan satu fold. F1 Macro sekitar 0,82 sampai 0,84 dibanding 0,97 sampai 0,98.
-- **Pada tingkat hash, kesulitan ARM lebih jelas.** Di MIPS dan MIPSEL, tanpa resampling hampir semua hash Mirai terdeteksi (0 lolos), tetapi di ARM sekitar 20% sampai 24% hash Mirai lolos. Penyebab belum diperiksa. Zhang dkk. (2026) menyebut kemungkinan sampel Mirai yang tidak aktif di sandbox, tetapi hal itu belum diuji di sini.
+- **ARM tetap yang terburuk di test**, bukan kebetulan satu fold. F1 Macro 0,8151 sampai 0,8417 (8 konfigurasi) dibanding 0,97 sampai 0,98.
+- **Pada tingkat hash, kesulitan ARM lebih jelas.** Di MIPS dan MIPSEL, tanpa resampling hampir semua hash Mirai terdeteksi (0 lolos), tetapi di ARM 19,7% (RF) sampai 24,0% (XGB) hash Mirai lolos. Penyebab belum diperiksa. Zhang dkk. (2026) menyebut kemungkinan sampel Mirai yang tidak aktif di sandbox, tetapi hal itu belum diuji di sini.
 - **SMOTE-ENN sangat merugikan di ARM pada tingkat hash**: XGB kehilangan 272 dari 558 hash Mirai (48,7%), dibanding 134 tanpa resampling. Metrik per baris menyembunyikan ini (F1 Macro per baris naik sedikit).
 - **Pengukuran inferensi dan waktu hanya sekali jalan** dan bisa dipengaruhi beban mesin, jadi hanya dilaporkan deskriptif, bukan sebagai klaim efisiensi.
 
@@ -253,9 +253,9 @@ Aturan "jelas" menghitung apakah |rata-rata selisih per fold| lebih besar daripa
 
 ## Tahap 06 (tambahan, post-hoc): `06_posthoc_hash.py`
 
-**Fungsi.** Menjawab pertanyaan yang muncul setelah tahap 04: kenapa 20% sampai 24% hash Mirai di ARM lolos, padahal di MIPS dan MIPSEL hampir tidak ada? Ini analisis tambahan yang dibuat **setelah** melihat hasil test, jadi statusnya deskriptif dan tidak boleh dipakai untuk mengubah desain atau memilih model.
+**Fungsi.** Menjawab pertanyaan yang muncul setelah tahap 04: kenapa 19,7% (RF) sampai 24,0% (XGB) hash Mirai di ARM lolos, padahal di MIPS dan MIPSEL hampir tidak ada? Ini analisis tambahan yang dibuat **setelah** melihat hasil test, jadi statusnya deskriptif dan tidak boleh dipakai untuk mengubah desain atau memilih model.
 
-**Alur.** Membaca hanya `output/<ARCH>/test/test_predictions.parquet` (prediksi yang sudah tersimpan). Tidak membaca file test dan tidak melatih apa pun. Per hash dihitung jumlah flow di test, rata-rata probabilitas Mirai, dan apakah hash Mirai itu lolos (rata-rata di bawah 0,5). Lalu hash Mirai dikelompokkan menurut jumlah flow. Keluaran: `tab8_hash_lolos_ringkasan.csv` dan `tab9_hash_mirai_lolos_per_jumlah_flow.csv`; log di `output/logs/06_posthoc_hash.log`.
+**Alur.** Membaca hanya `output/<ARCH>/test/test_predictions.parquet` (prediksi yang sudah tersimpan). Tidak membaca file test dan tidak melatih apa pun. Per hash dihitung jumlah flow di test, rata-rata probabilitas Mirai, dan apakah hash Mirai itu lolos (rata-rata di bawah 0,5). Lalu hash Mirai dikelompokkan menurut jumlah flow. Keluaran: `tab8_hash_lolos_ringkasan.csv` dan `tab9_hash_mirai_lolos_per_jumlah_flow.csv` (isinya hanya konfigurasi XGB `full_none`, tanpa kolom konfigurasi); log di `output/logs/06_posthoc_hash.log`.
 
 **Hasil.** Median jumlah flow per hash:
 
@@ -302,21 +302,21 @@ Semua kalimat di bawah menyebut metrik, model, dan jumlah arsitektur dari empat,
 
 **RQ2: efek SMOTE-ENN.**
 - FN naik dan FP turun di 4 dari 4 arsitektur, untuk RF maupun XGB, dengan semua fitur (RF: FN +1.478 dan FP -1.357 per fold rata-rata; XGB: FN +1.210 dan FP -818).
-- Total error naik di semua arsitektur dan kedua model.
+- Total error naik di semua arsitektur dan kedua model pada validasi silang. Di test ada satu pengecualian tipis: MIPSEL RF turun dari 1.205 menjadi 1.202 (semua fitur) dan dari 1.242 menjadi 1.240 (SHAP). F1 Macro test MIPSEL RF juga naik tipis (0,9787 menjadi 0,9791).
 - F1 Macro XGB naik di ARM (+0,0076) dan turun di MIPS (-0,0018), MIPSEL (-0,0024), dan x86 (-0,0046), semuanya jelas menurut aturan. F1 Macro RF naik di ARM (+0,0329), turun di x86 (-0,0016), dan tidak jelas di MIPS dan MIPSEL.
 - Balanced Accuracy naik di 4 dari 4 arsitektur untuk RF dan XGB. Kenaikan itu datang dari turunnya FP pada kelas Benign yang kecil, bukan dari lebih banyak Mirai yang terdeteksi.
 - Pada tingkat hash di ARM, SMOTE-ENN membuat XGB melewatkan 272 dari 558 hash Mirai di test (tanpa resampling 134).
 - Jadi SMOTE-ENN menukar alarm palsu dengan serangan yang lolos. Tidak ada dasar untuk menyebutnya meningkatkan performa.
 
 **RQ3: efek seleksi SHAP.**
-- Jumlah fitur turun dari 36 menjadi 15 sampai 17 (ARM, MIPS, MIPSEL) dan dari 37 menjadi 17 sampai 19 (x86).
+- Jumlah fitur turun dari 36 menjadi 15 sampai 17 (ARM, MIPS, MIPSEL) dan dari 37 menjadi 17 sampai 19 (x86), untuk model final.
 - Perubahan F1 Macro sangat kecil. Tanpa resampling, RF: jelas dan negatif di 3 dari 4 arsitektur (MIPS -0,0006; MIPSEL -0,0003; x86 -0,0006), tidak jelas di ARM (+0,0003). XGB: jelas hanya di 1 dari 4 arsitektur (MIPSEL, -0,0001).
 - Perubahan FN dan FP kecil dan arahnya tidak seragam (contoh RF: FN turun 30 di ARM tetapi naik 22 di MIPS dan 30 di x86).
-- Hasil test searah: F1 Macro ARM RF 0,8156 dengan semua fitur dan 0,8151 dengan SHAP.
+- Hasil test: F1 Macro ARM RF 0,8156 dengan semua fitur dan 0,8151 dengan SHAP (-0,0005). Di CV selisih ARM RF +0,0003, jadi arahnya berlawanan; keduanya kecil dan tidak jelas menurut aturan. Perubahan terbesar: ARM XGB dengan SMOTE-ENN -0,0014 (CV, jelas); di test ARM XGB tanpa resampling 0,8388 menjadi 0,8374 (-0,0014).
 - Karena V3 tidak membandingkan SHAP dengan metode seleksi lain, tidak ada klaim bahwa SHAP lebih baik daripada alternatif.
 
 **RQ4: perbedaan antar arsitektur dan stabilitas fitur.**
-- ARM berbeda dari tiga arsitektur lain: F1 Macro sekitar 0,82 sampai 0,84 lawan 0,97 sampai 0,98, dan sekitar 20% sampai 24% hash Mirai lolos tanpa resampling (arsitektur lain hampir 0).
+- ARM berbeda dari tiga arsitektur lain: F1 Macro 0,8151 sampai 0,8417 lawan 0,97 sampai 0,98, dan 19,7% (RF) sampai 24,0% (XGB) hash Mirai lolos tanpa resampling (arsitektur lain hampir 0).
 - Fitur terpenting konsisten: TCP masuk lima fitur teratas di semua delapan kombinasi arsitektur dan model. Telnet dan syn_flag_number juga masuk lima teratas di tujuh kombinasi; satu pengecualian adalah ARM RF, di mana syn_flag_number berada di urutan ke-6 dan Telnet tidak masuk sepuluh teratas (ARM RF lebih bergantung pada Header_Length, Rate, dan IAT). Pola ini sesuai pola pemindaian Telnet oleh Mirai, tetapi hubungan sebab belum diuji.
 - Fitur terpilih yang sama di keempat arsitektur: 16 fitur untuk RF dan 11 fitur untuk XGB.
 - Jaccard fitur terpilih antar arsitektur: RF 0,889 sampai 1,000; XGB 0,600 sampai 0,789. Antar fold dalam satu arsitektur: RF 0,886 sampai 1,000; XGB 0,736 sampai 0,794.
@@ -331,3 +331,15 @@ Semua kalimat di bawah menyebut metrik, model, dan jumlah arsitektur dari empat,
 5. **Satu split test per arsitektur.** Tidak ada interval kepercayaan untuk metrik test.
 6. **Tidak ada penyimpangan dari desain yang dikunci** (`design-locked`). `config.py` tidak diubah sejak tag, dan tabel deviasi di `docs/04_cara_menjalankan.md` tetap kosong.
 
+
+## Tahap 09 (tambahan, post hoc): angka untuk tabel tambahan pada revisi naskah
+
+Dijalankan 2 Desember 2026 dengan `script/09_analisis_revisi.py`. Hanya data bersih (`data/processed/<ARCH>/clean.parquet`), `split.json`, `metrics_folds.csv`, dan prediksi test tersimpan yang dibaca; tidak ada model dilatih ulang dan `test.parquet` tidak dibaca. Keluaran: `tab14` sampai `tab18` di `output/tables`.
+
+- `tab14_ukuran_grup.csv`: grup berisi lebih dari satu hash hanya 47 (ARM), 72 (MIPS), 48 (MIPSEL), dan 55 (x86); hash terbanyak dalam satu grup 7, 24, 35, dan 6.
+- `tab15_grup_dominan.csv`: di ARM 12 hash dengan median 3.085 flow per hash (Mirai non-dominan: 31); 140.284 vektor fitur unik dari 148.241 baris (1,06 baris per vektor unik), jadi bukan duplikat persis. Kemiripan yang tidak identik tidak diukur.
+- `tab16_flow_per_hash.csv`: median, Q1, Q3, minimum, maksimum flow per hash per kelas dan arsitektur.
+- `tab17_rentang_fold_selisih.csv`: rata-rata dan SD sama dengan `tab4`; ditambah minimum dan maksimum selisih antar tiga fold.
+- `tab18_transisi_rf_xgb.csv`: di ARM, dari 558 hash Mirai, 96 lolos pada RF dan XGB, 14 hanya pada RF, 38 hanya pada XGB. Selisih hash lolos (XGB dikurangi RF) +24, interval bootstrap berpasangan 95% 10 sampai 38 (1.000 ulangan, seed 42). Di MIPS dan MIPSEL tidak ada hash Mirai yang lolos pada kedua model, dan di x86 hanya 2 hash lolos pada keduanya.
+
+Status: post hoc dan deskriptif, satu pembagian test per arsitektur. Ambang resmi tetap 0,5.

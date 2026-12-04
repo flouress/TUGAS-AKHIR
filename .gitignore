@@ -1,7 +1,14 @@
-data/
-output/*/test/models/
+﻿output/*/test/models/
 *.joblib
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+
+# Berkas kerja di akar yang tidak boleh dipublikasikan: naskah, draf, hasil review, LoA, tangkapan layar, PDF orang lain, template jurnal
+/*.pdf
+/*.docx
+/*.png
+~$*
+
+data/

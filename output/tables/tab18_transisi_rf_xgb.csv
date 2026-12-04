@@ -1,0 +1,5 @@
+arch,hash_mirai,lolos_keduanya,lolos_RF_saja,lolos_XGB_saja,terdeteksi_keduanya,benign_salah_keduanya,benign_salah_RF_saja,benign_salah_XGB_saja,selisih_hash_lolos_XGB_minus_RF,selisih_bawah_95,selisih_atas_95,selisih_F1_baris_XGB_minus_RF,F1_bawah_95,F1_atas_95
+ARM,558,96,14,38,410,1,4,0,24,10.0,38.0,0.0232,0.0182,0.0281
+MIPS,316,0,0,0,316,0,0,0,0,0.0,0.0,0.0015,0.0006,0.0024
+MIPSEL,293,0,0,0,293,0,0,0,0,0.0,0.0,0.0019,0.001,0.003
+x86,327,2,0,0,325,0,0,0,0,0.0,0.0,0.0025,0.0013,0.0035
