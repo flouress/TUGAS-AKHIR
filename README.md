@@ -1,6 +1,6 @@
 ﻿# Random Forest vs XGBoost untuk Deteksi Trafik Mirai pada Empat Arsitektur CPU (CIC-YNU-IoTMal 2026)
 
-Kode, hasil tersimpan, dan dokumentasi eksperimen skripsi David Fachrezi (Informatika, Universitas Pembangunan Jaya). Repositori ini cukup untuk menelusuri setiap angka hasil penelitian ke script dan berkas yang menghasilkannya.
+Kode dan hasil tersimpan eksperimen skripsi David Fachrezi (Informatika, Universitas Pembangunan Jaya). Repositori ini cukup untuk menelusuri setiap angka hasil penelitian ke script dan berkas yang menghasilkannya.
 
 Pertanyaannya: pada data flow jaringan dari sandbox malware IoT, mana yang lebih baik membedakan trafik Benign dan Mirai, Random Forest atau XGBoost? Apa efek SMOTE-ENN dan seleksi fitur berbasis SHAP kalau masing-masing diuji terpisah? Evaluasi dilakukan **di dalam arsitektur** (ARM, MIPS, MIPSEL, x86). Model dilatih dan diuji pada arsitektur yang sama, jadi penelitian ini tidak mengklaim generalisasi lintas arsitektur.
 
@@ -40,7 +40,7 @@ $PY = ".\.venv\Scripts\python.exe"
 & $PY script/09_analisis_revisi.py
 ```
 
-Panduan lengkap, perkiraan waktu, dan cara melanjutkan proses yang terhenti ada di [docs/04_cara_menjalankan.md](docs/04_cara_menjalankan.md). Aturan keras: hanya `04_final_test.py` yang membaca `test.parquet`, test dievaluasi sekali per arsitektur, dan `config.py` tidak diubah setelah tag `design-locked`.
+Aturan keras: hanya `04_final_test.py` yang membaca `test.parquet`, test dievaluasi sekali per arsitektur, dan `config.py` tidak diubah setelah tag `design-locked`.
 
 ## Hasil dan berkas sumbernya
 
@@ -62,25 +62,25 @@ Panduan lengkap, perkiraan waktu, dan cara melanjutkan proses yang terhenti ada 
 
 ```
 V3/
-â”œâ”€â”€ README.md, CLAUDE.md, requirements.txt, .gitignore
-â”œâ”€â”€ .venv/                         Python 3.13.7 + library sesuai requirements.txt (tidak masuk git)
-â”œâ”€â”€ data/raw/<ARCH>/pcap.parquet   data mentah (tidak masuk git)
-â”œâ”€â”€ data/processed/<ARCH>/         clean, train, test (tidak masuk git)
-â”œâ”€â”€ splits/<ARCH>/split.json       daftar hash latih/test, grup validasi per fold, daftar fitur
-â”œâ”€â”€ script/
-â”‚   â”œâ”€â”€ config.py                  semua pengaturan (seed, fold, ambang SHAP)
-â”‚   â”œâ”€â”€ utils.py                   model, SMOTE-ENN, seleksi SHAP, metrik
-â”‚   â”œâ”€â”€ 01_prepare.py              filter Benign/Mirai, bersihkan, bentuk grup
-â”‚   â”œâ”€â”€ 02_split.py                test terkunci + 3 fold, per grup
-â”‚   â”œâ”€â”€ 03_cv.py                   validasi silang 8 konfigurasi
-â”‚   â”œâ”€â”€ 04_final_test.py           model final + evaluasi test (satu kali)
-â”‚   â”œâ”€â”€ 05_report.py               tabel dan gambar dari hasil tersimpan
-â”‚   â”œâ”€â”€ 06_posthoc_hash.py         hash Mirai lolos di ARM menurut jumlah flow (post hoc)
-â”‚   â”œâ”€â”€ 07_sensitivitas_ketidakpastian.py   ambang 0,1-0,9 dan bootstrap hash (post hoc)
-â”‚   â”œâ”€â”€ 08_seed_fold_tambahan.py   kestabilan pembagian fold dengan seed tambahan (post hoc)
-â”‚   â””â”€â”€ 09_analisis_revisi.py      ukuran grup, grup dominan, flow per hash, rentang fold, RF vs XGB berpasangan
-â”œâ”€â”€ audit/check_leakage.py         cek akses test dan overlap hash
-â”œâ”€â”€ output/<ARCH>/cv/, output/<ARCH>/test/, output/tables/, output/figures/, output/reports/, output/robustness/
+├── README.md, requirements.txt, .gitignore
+├── .venv/                         Python 3.13.7 + library sesuai requirements.txt (tidak masuk git)
+├── data/raw/<ARCH>/pcap.parquet   data mentah (tidak masuk git)
+├── data/processed/<ARCH>/         clean, train, test (tidak masuk git)
+├── splits/<ARCH>/split.json       daftar hash latih/test, grup validasi per fold, daftar fitur
+├── script/
+│   ├── config.py                  semua pengaturan (seed, fold, ambang SHAP)
+│   ├── utils.py                   model, SMOTE-ENN, seleksi SHAP, metrik
+│   ├── 01_prepare.py              filter Benign/Mirai, bersihkan, bentuk grup
+│   ├── 02_split.py                test terkunci + 3 fold, per grup
+│   ├── 03_cv.py                   validasi silang 8 konfigurasi
+│   ├── 04_final_test.py           model final + evaluasi test (satu kali)
+│   ├── 05_report.py               tabel dan gambar dari hasil tersimpan
+│   ├── 06_posthoc_hash.py         hash Mirai lolos di ARM menurut jumlah flow (post hoc)
+│   ├── 07_sensitivitas_ketidakpastian.py   ambang 0,1-0,9 dan bootstrap hash (post hoc)
+│   ├── 08_seed_fold_tambahan.py   kestabilan pembagian fold dengan seed tambahan (post hoc)
+│   └── 09_analisis_revisi.py      ukuran grup, grup dominan, flow per hash, rentang fold, RF vs XGB berpasangan
+├── audit/check_leakage.py         cek akses test dan overlap hash
+└── output/<ARCH>/cv/, output/<ARCH>/test/, output/tables/, output/figures/, output/reports/, output/robustness/
 ```
 
 ## Status
