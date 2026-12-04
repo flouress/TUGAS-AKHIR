@@ -1,4 +1,4 @@
-# Random Forest vs XGBoost untuk Deteksi Trafik Mirai pada Empat Arsitektur CPU (CIC-YNU-IoTMal 2026)
+﻿# Random Forest vs XGBoost untuk Deteksi Trafik Mirai pada Empat Arsitektur CPU (CIC-YNU-IoTMal 2026)
 
 Kode, hasil tersimpan, dan dokumentasi eksperimen skripsi David Fachrezi (Informatika, Universitas Pembangunan Jaya). Repositori ini cukup untuk menelusuri setiap angka hasil penelitian ke script dan berkas yang menghasilkannya.
 
@@ -62,41 +62,27 @@ Panduan lengkap, perkiraan waktu, dan cara melanjutkan proses yang terhenti ada 
 
 ```
 V3/
-├── README.md, CLAUDE.md, requirements.txt, .gitignore
-├── .venv/                         Python 3.13.7 + library sesuai requirements.txt (tidak masuk git)
-├── data/raw/<ARCH>/pcap.parquet   data mentah (tidak masuk git)
-├── data/processed/<ARCH>/         clean, train, test (tidak masuk git)
-├── splits/<ARCH>/split.json       daftar hash latih/test, grup validasi per fold, daftar fitur
-├── script/
-│   ├── config.py                  semua pengaturan (seed, fold, ambang SHAP)
-│   ├── utils.py                   model, SMOTE-ENN, seleksi SHAP, metrik
-│   ├── 01_prepare.py              filter Benign/Mirai, bersihkan, bentuk grup
-│   ├── 02_split.py                test terkunci + 3 fold, per grup
-│   ├── 03_cv.py                   validasi silang 8 konfigurasi
-│   ├── 04_final_test.py           model final + evaluasi test (satu kali)
-│   ├── 05_report.py               tabel dan gambar dari hasil tersimpan
-│   ├── 06_posthoc_hash.py         hash Mirai lolos di ARM menurut jumlah flow (post hoc)
-│   ├── 07_sensitivitas_ketidakpastian.py   ambang 0,1-0,9 dan bootstrap hash (post hoc)
-│   ├── 08_seed_fold_tambahan.py   kestabilan pembagian fold dengan seed tambahan (post hoc)
-│   └── 09_analisis_revisi.py      ukuran grup, grup dominan, flow per hash, rentang fold, RF vs XGB berpasangan
-├── audit/check_leakage.py         cek akses test dan overlap hash
-├── output/<ARCH>/cv/, output/<ARCH>/test/, output/tables/, output/figures/, output/reports/, output/robustness/
-└── docs/                          penjelasan untuk skripsi, artikel, dan sidang
+â”œâ”€â”€ README.md, CLAUDE.md, requirements.txt, .gitignore
+â”œâ”€â”€ .venv/                         Python 3.13.7 + library sesuai requirements.txt (tidak masuk git)
+â”œâ”€â”€ data/raw/<ARCH>/pcap.parquet   data mentah (tidak masuk git)
+â”œâ”€â”€ data/processed/<ARCH>/         clean, train, test (tidak masuk git)
+â”œâ”€â”€ splits/<ARCH>/split.json       daftar hash latih/test, grup validasi per fold, daftar fitur
+â”œâ”€â”€ script/
+â”‚   â”œâ”€â”€ config.py                  semua pengaturan (seed, fold, ambang SHAP)
+â”‚   â”œâ”€â”€ utils.py                   model, SMOTE-ENN, seleksi SHAP, metrik
+â”‚   â”œâ”€â”€ 01_prepare.py              filter Benign/Mirai, bersihkan, bentuk grup
+â”‚   â”œâ”€â”€ 02_split.py                test terkunci + 3 fold, per grup
+â”‚   â”œâ”€â”€ 03_cv.py                   validasi silang 8 konfigurasi
+â”‚   â”œâ”€â”€ 04_final_test.py           model final + evaluasi test (satu kali)
+â”‚   â”œâ”€â”€ 05_report.py               tabel dan gambar dari hasil tersimpan
+â”‚   â”œâ”€â”€ 06_posthoc_hash.py         hash Mirai lolos di ARM menurut jumlah flow (post hoc)
+â”‚   â”œâ”€â”€ 07_sensitivitas_ketidakpastian.py   ambang 0,1-0,9 dan bootstrap hash (post hoc)
+â”‚   â”œâ”€â”€ 08_seed_fold_tambahan.py   kestabilan pembagian fold dengan seed tambahan (post hoc)
+â”‚   â””â”€â”€ 09_analisis_revisi.py      ukuran grup, grup dominan, flow per hash, rentang fold, RF vs XGB berpasangan
+â”œâ”€â”€ audit/check_leakage.py         cek akses test dan overlap hash
+â”œâ”€â”€ output/<ARCH>/cv/, output/<ARCH>/test/, output/tables/, output/figures/, output/reports/, output/robustness/
+â””â”€â”€ docs/                          penjelasan untuk skripsi, artikel, dan sidang
 ```
-
-## Dokumentasi
-
-| File | Isi |
-|---|---|
-| [docs/01_desain_penelitian.md](docs/01_desain_penelitian.md) | RQ, variabel, desain 2 x 2 x 2, perubahan dari proposal awal beserta alasannya |
-| [docs/02_dataset.md](docs/02_dataset.md) | CIC-YNU-IoTMal 2026, kolom, pembersihan, definisi grup |
-| [docs/03_metode_pipeline.md](docs/03_metode_pipeline.md) | Penjelasan tiap script, pencegahan kebocoran, rumus metrik |
-| [docs/04_cara_menjalankan.md](docs/04_cara_menjalankan.md) | Langkah menjalankan, perkiraan waktu, catatan deviasi |
-| [docs/05_research_gap_dan_novelty.md](docs/05_research_gap_dan_novelty.md) | Penelitian terkait, research gap, kalimat novelty yang aman, daftar pustaka |
-| [docs/06_tanya_jawab_sidang.md](docs/06_tanya_jawab_sidang.md) | Pertanyaan penguji yang mungkin muncul dan jawabannya |
-| [docs/07_kerangka_artikel_sinta3.md](docs/07_kerangka_artikel_sinta3.md) | Kerangka artikel IMRaD, tabel/gambar yang dipakai, aturan klaim |
-
-Laporan eksekusi tiap script beserta hasilnya: [script/LAPORAN_SCRIPT.md](script/LAPORAN_SCRIPT.md).
 
 ## Status
 
